@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LernWerk · S. Metz</title>
+<meta name="description" content="Lern-Apps und Tests für den Unterricht bei S. Metz">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="LernWerk">
+<meta name="theme-color" content="#22211f">
+<style>
+:root{--bg:#f3f2ee;--paper:#fff;--ink:#22211f;--muted:#6b6a64;--line:#c9c7bf;--soft:#efeee9;--red:#d23c3c;--redsoft:#f8d3d3;--ok:#2f7d32;--oksoft:#e3f1e0}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1e;--paper:#2a2a2c;--ink:#f0efeb;--muted:#a8a69f;--line:#4a4946;--soft:#353537;--red:#ef7a7a;--redsoft:#5a2626;--ok:#7cc983;--oksoft:#23402a}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Century Gothic","CenturyGothic","URW Gothic","Avant Garde",Futura,Avenir,sans-serif}
+body{display:flex;justify-content:center}
+#app{width:100%;max-width:560px;height:100dvh;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
+.brand{font-size:12px;color:var(--muted)}
+.rund{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;font:inherit}
+.rund svg{width:19px;height:19px}
+.knoepfe{display:flex;gap:8px}
+main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding-top:6px}
+h1{font-size:26px;margin:4px 0 0;line-height:1.15}
+.unter{font-size:14px;color:var(--muted);margin:0}
+.lab{font-size:12px;color:var(--muted);margin:6px 2px 0}
+.liste{display:flex;flex-direction:column;gap:7px}
+.klasse{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 14px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--f);border-radius:4px 12px 12px 4px;font:inherit;font-size:17px;color:var(--ink);cursor:pointer;text-align:left;width:100%}
+.klasse.mein{box-shadow:0 0 0 2px var(--f)}
+.klasse small{font-size:12px;color:var(--muted)}
+.pfeil{color:var(--muted)}
+.zurueck{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:6px 0}
+.streifen{height:6px;border-radius:3px;background:var(--f)}
+.karte{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
+.karte.heute{border:2px solid var(--red)}
+.karte h2{font-size:18px;margin:0}
+.zeit{font-size:13px;color:var(--muted)}
+.reihe{display:flex;gap:8px}
+.btn{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;display:grid;place-items:center;text-decoration:none;padding:4px 10px;text-align:center}
+.btn.main{background:var(--ink);color:var(--paper);font-weight:bold}
+.leer{background:var(--soft);border-radius:12px;padding:14px;font-size:15px;line-height:1.45;color:var(--muted)}
+.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.kachel{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-height:72px;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;color:var(--ink);text-decoration:none}
+.erledigt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.erledigt b{color:var(--ok);font-weight:normal}
+footer{font-size:11px;color:var(--muted);text-align:center;padding-top:8px}
+.bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:16px;z-index:50}
+.pop{width:min(420px,100%);background:var(--paper);color:var(--ink);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pop h3{margin:0;font-size:19px}
+.schritt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
+.schritt i{font-style:normal;font-weight:bold;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none;font-size:13px}
+.hinweis{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="brand">LernWerk · S. Metz</span>
+    <div class="knoepfe">
+      <button class="rund" id="install" aria-label="Aufs Handy holen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg></button>
+      <span id="farbe"></span>
+    </div>
+  </header>
+  <main id="ansicht"></main>
+  <footer>Ergebnisse schickst du immer mit „Kopieren“ und „Code senden“.</footer>
+</div>
+<script src="inhalt.js"></script>
+<script src="lw-farben.js"></script>
+<script>
+{
+const K = window.LW_KLASSEN, I = window.LW_INHALT, V = document.getElementById("ansicht");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
+const uhr = d => String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+const tag = d => d.getDate() + "." + (d.getMonth() + 1) + ".";
+const pfeil = '<span class="pfeil">›</span>';
+
+function start() {
+  const mein = get("lw-klasse");
+  const gruppen = ["Metall", "Kfz"];
+  V.innerHTML = '<h1>Servus!</h1><p class="unter">Wähle deine Klasse</p>' +
+    gruppen.map(g => '<div class="lab">' + g + '</div><div class="liste">' +
+      K.filter(k => k.gruppe === g).map(k =>
+        '<button class="klasse' + (k.id === mein ? " mein" : "") + '" style="--f:' + k.farbe + '" data-k="' + k.id + '">' +
+        esc(k.name) + (k.id === mein ? ' <small>deine Klasse</small>' : '') + pfeil + '</button>').join("") + '</div>').join("");
+  V.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { location.hash = b.dataset.k; });
+}
+
+function klasse(id) {
+  const k = K.find(x => x.id === id);
+  if (!k) { start(); return; }
+  set("lw-klasse", id);
+  const jetzt = new Date();
+  const meine = I.filter(x => x.klasse === id);
+  const tests = meine.filter(x => x.art === "test").map(x => ({ ...x, a: new Date(x.von), e: new Date(x.bis) }));
+  const heute = tests.filter(x => x.a <= jetzt && jetzt <= x.e);
+  const fertig = tests.filter(x => x.e < jetzt).sort((a, b) => b.e - a.e).slice(0, 3);
+  const apps = meine.filter(x => x.art === "app");
+  let h = '<button class="zurueck" id="zur">‹ Klassen</button><div class="streifen" style="--f:' + k.farbe + '"></div><h1>' + esc(k.name) + '</h1>';
+  h += '<div class="lab">Heute</div>';
+  h += heute.length ? heute.map(x =>
+    '<div class="karte heute"><h2>' + esc(x.titel) + '</h2><div class="zeit">Abgabe bis ' + uhr(x.e) + ' Uhr</div>' +
+    '<div class="reihe">' + (x.link ? '<a class="btn main" href="' + esc(x.link) + '">Test öffnen</a>' : '') +
+    (x.formular ? '<a class="btn" href="' + esc(x.formular) + '">Code senden</a>' : '') + '</div></div>').join("")
+    : '<div class="leer">Gerade ist kein Test offen. Wenn es losgeht, erscheint er hier.</div>';
+  if (apps.length) h += '<div class="lab">Apps zum Üben</div><div class="kacheln">' +
+    apps.map(x => '<a class="kachel" href="' + esc(x.link) + '">' + esc(x.titel) + '</a>').join("") + '</div>';
+  if (fertig.length) h += '<div class="lab">Erledigt</div><div class="liste">' +
+    fertig.map(x => '<div class="erledigt"><b>✓</b>' + esc(x.titel) + ' · ' + tag(x.e) + '</div>').join("") + '</div>';
+  V.innerHTML = h;
+  document.getElementById("zur").onclick = () => { location.hash = ""; };
+}
+
+function zeige() {
+  const id = location.hash.replace("#", "");
+  if (id) klasse(id); else start();
+}
+
+function anleitung() {
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const bg = document.createElement("div");
+  bg.className = "bg";
+  bg.innerHTML = '<div class="pop"><h3>LernWerk aufs Handy</h3>' +
+    (ios
+      ? '<div class="schritt"><i>1</i>In Safari unten auf „Teilen“ tippen</div><div class="schritt"><i>2</i>„Zum Home-Bildschirm“ wählen</div><div class="schritt"><i>3</i>„Hinzufügen“ – fertig</div>'
+      : '<div class="schritt"><i>1</i>Im Browser oben rechts auf das Menü ⋮ tippen</div><div class="schritt"><i>2</i>„App installieren“ oder „Zum Startbildschirm“</div><div class="schritt"><i>3</i>Bestätigen – fertig</div>') +
+    '<div class="hinweis">Keine Anmeldung nötig. Danach hast du LernWerk als Symbol auf dem Handy.</div>' +
+    '<button class="btn main" id="ok">Alles klar</button></div>';
+  document.body.appendChild(bg);
+  bg.onclick = e => { if (e.target === bg || e.target.id === "ok") bg.remove(); };
+}
+
+document.getElementById("install").onclick = anleitung;
+window.addEventListener("hashchange", zeige);
+if (!location.hash && get("lw-klasse")) location.hash = get("lw-klasse");
+zeige();
+setInterval(() => { if (location.hash) klasse(location.hash.slice(1)); }, 60000);
+
+if (window.LWFarben) LWFarben.init({
+  key: "schule",
+  map: p => "--bg:" + p.bg + ";--paper:" + p.surface + ";--soft:" + p.surface2 + ";--ink:" + p.ink + ";--muted:" + p.ink3 + ";--line:" + p.line,
+  place: b => { document.getElementById("farbe").appendChild(b); return true; }
+});
+}
+</script>
+</body>
+</html>
