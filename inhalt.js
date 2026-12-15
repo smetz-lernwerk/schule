@@ -12,10 +12,11 @@ window.LW_KLASSEN = [
 ];
 
 /* art: "test" (mit Zeitfenster) oder "app" (Übung, immer da)
-   link: Pfad im Repo, z. B. "mk10a/bohren.html"; formular: Link "Code senden" (nur Tests) */
+   link: Pfad im Repo, z. B. "mk10a/bohren.html"; formular: Link "Code senden" (nur Tests)
+   hinweis (z. B. "Arbeitsheft darf neben dir liegen"), dauer (z. B. "ca. 25 Min"), info (Untertitel bei Apps) – alles freiwillig */
 window.LW_INHALT = [
-  { klasse: "mk10a", art: "test", titel: "Test Bohren & Drehzahl",
+  { klasse: "mk10a", art: "test", titel: "Test Bohren & Drehzahl", hinweis: "Arbeitsheft darf neben dir liegen",
     von: "2026-12-14T08:10", bis: "2026-12-14T09:40", link: "", formular: "" },
-  { klasse: "m10a", art: "test", titel: "Test Anreißen, Bohren, Gewinde",
+  { klasse: "m10a", art: "test", titel: "Test Anreißen, Bohren, Gewinde", hinweis: "Arbeitsblatt darf neben dir liegen",
     von: "2026-12-14T10:45", bis: "2026-12-14T12:15", link: "", formular: "" }
 ];

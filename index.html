@@ -11,139 +11,176 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="LernWerk">
-<meta name="theme-color" content="#22211f">
+<meta name="theme-color" content="#2E8A64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#f3f2ee;--paper:#fff;--ink:#22211f;--muted:#6b6a64;--line:#c9c7bf;--soft:#efeee9;--red:#d23c3c;--redsoft:#f8d3d3;--ok:#2f7d32;--oksoft:#e3f1e0}
-@media (prefers-color-scheme:dark){:root{--bg:#1c1c1e;--paper:#2a2a2c;--ink:#f0efeb;--muted:#a8a69f;--line:#4a4946;--soft:#353537;--red:#ef7a7a;--redsoft:#5a2626;--ok:#7cc983;--oksoft:#23402a}}
+:root{--bg:#EEF1EC;--surface:#FFFFFF;--surface-2:#F4F6F2;--ink:#1E2622;--ink-2:#4A5650;--ink-3:#7D8984;--line:#D8DED8;--accent:#2E8A64;--accent-ink:#FFFFFF;--accent-soft:#DDF0E6}
+@media (prefers-color-scheme:dark){:root{--bg:#151A18;--surface:#1E2522;--surface-2:#252D29;--ink:#E7ECE9;--ink-2:#B2BDB7;--ink-3:#85918B;--line:#34403A;--accent:#5FC596;--accent-ink:#0D1A14;--accent-soft:#1F3A2E}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Century Gothic","CenturyGothic","URW Gothic","Avant Garde",Futura,Avenir,sans-serif}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:Outfit,"Segoe UI",system-ui,sans-serif}
 body{display:flex;justify-content:center}
-#app{width:100%;max-width:560px;height:100dvh;display:flex;flex-direction:column;padding:calc(10px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:40px}
-.brand{font-size:12px;color:var(--muted)}
-.rund{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;font:inherit}
-.rund svg{width:19px;height:19px}
-.knoepfe{display:flex;gap:8px}
-main{flex:1;min-height:0;display:flex;flex-direction:column;gap:10px;padding-top:6px}
-h1{font-size:26px;margin:4px 0 0;line-height:1.15}
-.unter{font-size:14px;color:var(--muted);margin:0}
-.lab{font-size:12px;color:var(--muted);margin:6px 2px 0}
-.liste{display:flex;flex-direction:column;gap:7px}
-.klasse{display:flex;align-items:center;justify-content:space-between;min-height:46px;padding:0 14px;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--f);border-radius:4px 12px 12px 4px;font:inherit;font-size:17px;color:var(--ink);cursor:pointer;text-align:left;width:100%}
-.klasse.mein{box-shadow:0 0 0 2px var(--f)}
-.klasse small{font-size:12px;color:var(--muted)}
-.pfeil{color:var(--muted)}
-.zurueck{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;cursor:pointer;padding:6px 0}
-.streifen{height:6px;border-radius:3px;background:var(--f)}
-.karte{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 13px;display:flex;flex-direction:column;gap:8px}
-.karte.heute{border:2px solid var(--red)}
-.karte h2{font-size:18px;margin:0}
-.zeit{font-size:13px;color:var(--muted)}
-.reihe{display:flex;gap:8px}
-.btn{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;display:grid;place-items:center;text-decoration:none;padding:4px 10px;text-align:center}
-.btn.main{background:var(--ink);color:var(--paper);font-weight:bold}
-.leer{background:var(--soft);border-radius:12px;padding:14px;font-size:15px;line-height:1.45;color:var(--muted)}
-.kacheln{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.kachel{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-height:72px;padding:10px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;color:var(--ink);text-decoration:none}
-.erledigt{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);padding:8px 12px;background:var(--paper);border:1px solid var(--line);border-radius:10px}
-.erledigt b{color:var(--ok);font-weight:normal}
-footer{font-size:11px;color:var(--muted);text-align:center;padding-top:8px}
+#app{width:100%;max-width:560px;height:100dvh;display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.mk{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:700;font-size:17px;flex:none;border:0;cursor:pointer;font-family:inherit}
+.bt{font-weight:700;font-size:16px;line-height:1.15;border:0;background:none;color:var(--ink);text-align:left;padding:0;font-family:inherit;cursor:pointer}
+.bt small{display:block;font-weight:500;color:var(--ink-3);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+#farbe{margin-left:auto}
+main{flex:1;min-height:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:11px}
+.eb{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);font-weight:600}
+h1{font-size:28px;font-weight:600;margin:0;letter-spacing:-.01em}
+.tabs{display:flex;gap:4px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:4px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:9px;padding:9px 0;font:inherit;font-weight:600;color:var(--ink-2);cursor:pointer}
+.tabs button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.kg{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.kl{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;flex-direction:column;gap:8px;font:inherit;font-weight:600;font-size:19px;color:var(--ink);text-align:left;cursor:pointer;min-height:84px}
+.kl i{display:block;height:5px;width:34px;border-radius:3px;background:var(--f)}
+.kl small{font-size:12px;color:var(--ink-3);font-weight:500;min-height:15px}
+.kl.me{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+.kl.me small{color:var(--accent)}
+.hero{border:2px solid var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center;cursor:pointer;text-align:left;font:inherit;color:var(--ink);width:100%}
+.pl{width:56px;height:56px;border-radius:16px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;flex:none}
+.pl svg{width:26px;height:26px}
+.hero b{font-size:18px;display:block;line-height:1.2}
+.hero span{font-size:13px;color:var(--ink-2)}
+.go{font-size:14px;color:var(--accent);font-weight:600;margin-top:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border-radius:99px;padding:3px 11px;font-size:12px;font-weight:600;background:var(--accent-soft);color:var(--accent)}
+.leer{background:var(--surface-2);border:1px dashed var(--line);border-radius:16px;padding:16px;font-size:15px;color:var(--ink-2);line-height:1.45}
+.ap{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px;min-height:88px;text-decoration:none;color:var(--ink)}
+.ap b{font-size:15px}.ap span{font-size:12px;color:var(--ink-3)}
+.ic{width:32px;height:32px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700}
+.dn{display:flex;align-items:center;gap:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:14px;color:var(--ink-2)}
+.dn .h{color:var(--accent);font-weight:700}
+.unten{margin-top:auto;display:flex;flex-direction:column;gap:9px}
+.dn.link{cursor:pointer;font:inherit;font-size:14px;text-align:left;width:100%}
+.st{display:flex;gap:10px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px;font-size:16px}
+.n{width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.btn{display:grid;place-items:center;min-height:52px;border-radius:13px;font:inherit;font-weight:600;font-size:17px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;cursor:pointer}
+.btn.p{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.fuss{font-size:12px;color:var(--ink-3);text-align:center}
 .bg{position:fixed;inset:0;background:rgba(0,0,0,.4);display:grid;place-items:center;padding:16px;z-index:50}
-.pop{width:min(420px,100%);background:var(--paper);color:var(--ink);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
-.pop h3{margin:0;font-size:19px}
-.schritt{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px}
-.schritt i{font-style:normal;font-weight:bold;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;flex:none;font-size:13px}
-.hinweis{font-size:13px;color:var(--muted)}
+.pop{width:min(420px,100%);background:var(--surface);color:var(--ink);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.pop h3{margin:0;font-size:20px;font-weight:600}
 </style>
 </head>
 <body>
 <div id="app">
-  <header>
-    <span class="brand">LernWerk · S. Metz</span>
-    <div class="knoepfe">
-      <button class="rund" id="install" aria-label="Aufs Handy holen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M12 7v7m-3-3 3 3 3-3"/></svg></button>
-      <span id="farbe"></span>
-    </div>
-  </header>
+  <div class="bar">
+    <button class="mk" id="home" aria-label="Startseite">L</button>
+    <button class="bt" id="titel"></button>
+    <span id="farbe"></span>
+  </div>
   <main id="ansicht"></main>
-  <footer>Ergebnisse schickst du immer mit „Kopieren“ und „Code senden“.</footer>
 </div>
 <script src="inhalt.js"></script>
 <script src="lw-farben.js"></script>
 <script>
 {
-const K = window.LW_KLASSEN, I = window.LW_INHALT, V = document.getElementById("ansicht");
+const K = window.LW_KLASSEN, I = window.LW_INHALT, V = document.getElementById("ansicht"), T = document.getElementById("titel");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
 const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 const uhr = d => String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
 const tag = d => d.getDate() + "." + (d.getMonth() + 1) + ".";
-const pfeil = '<span class="pfeil">›</span>';
+const play = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l10.5-6.5z"/></svg>';
+let gruppe = null;
+
+function kopf(titel, unter, ziel) {
+  T.innerHTML = esc(titel) + '<small>' + esc(unter) + '</small>';
+  T.onclick = () => { location.hash = ziel; };
+}
 
 function start() {
   const mein = get("lw-klasse");
-  const gruppen = ["Metall", "Kfz"];
-  V.innerHTML = '<h1>Servus!</h1><p class="unter">Wähle deine Klasse</p>' +
-    gruppen.map(g => '<div class="lab">' + g + '</div><div class="liste">' +
-      K.filter(k => k.gruppe === g).map(k =>
-        '<button class="klasse' + (k.id === mein ? " mein" : "") + '" style="--f:' + k.farbe + '" data-k="' + k.id + '">' +
-        esc(k.name) + (k.id === mein ? ' <small>deine Klasse</small>' : '') + pfeil + '</button>').join("") + '</div>').join("");
+  const mk = K.find(k => k.id === mein);
+  if (!gruppe) gruppe = mk ? mk.gruppe : "Metall";
+  kopf("LernWerk", "Schule · S. Metz", "");
+  const heute = new Date().toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long" });
+  V.innerHTML = '<div class="eb">' + esc(heute) + '</div><h1>Servus!</h1>' +
+    '<div class="tabs">' + ["Metall", "Kfz"].map(g => '<button data-g="' + g + '" class="' + (g === gruppe ? "on" : "") + '">' + g + '</button>').join("") + '</div>' +
+    '<div class="kg">' + K.filter(k => k.gruppe === gruppe).map(k =>
+      '<button class="kl' + (k.id === mein ? " me" : "") + '" style="--f:' + k.farbe + '" data-k="' + k.id + '"><i></i>' + esc(k.name) +
+      '<small>' + (k.id === mein ? "deine Klasse" : "") + '</small></button>').join("") + '</div>' +
+    '<div class="unten"><button class="dn link" id="install"><span class="h">＋</span>LernWerk aufs Handy holen ›</button>' +
+    '<div class="fuss">Ergebnisse schickst du immer mit „Kopieren“ und „Code senden“.</div></div>';
+  V.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { gruppe = b.dataset.g; start(); });
   V.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { location.hash = b.dataset.k; });
+  document.getElementById("install").onclick = anleitung;
+}
+
+function testsVon(id) {
+  return I.map((x, i) => ({ ...x, nr: i })).filter(x => x.klasse === id && x.art === "test")
+    .map(x => ({ ...x, a: new Date(x.von), e: new Date(x.bis) }));
 }
 
 function klasse(id) {
   const k = K.find(x => x.id === id);
-  if (!k) { start(); return; }
-  set("lw-klasse", id);
-  const jetzt = new Date();
-  const meine = I.filter(x => x.klasse === id);
-  const tests = meine.filter(x => x.art === "test").map(x => ({ ...x, a: new Date(x.von), e: new Date(x.bis) }));
-  const heute = tests.filter(x => x.a <= jetzt && jetzt <= x.e);
+  if (!k) { location.hash = ""; return; }
+  set("lw-klasse", id); gruppe = k.gruppe;
+  kopf(k.name, "‹ Klassen", "");
+  const jetzt = new Date(), tests = testsVon(id);
+  const offen = tests.filter(x => x.a <= jetzt && jetzt <= x.e);
   const fertig = tests.filter(x => x.e < jetzt).sort((a, b) => b.e - a.e).slice(0, 3);
-  const apps = meine.filter(x => x.art === "app");
-  let h = '<button class="zurueck" id="zur">‹ Klassen</button><div class="streifen" style="--f:' + k.farbe + '"></div><h1>' + esc(k.name) + '</h1>';
-  h += '<div class="lab">Heute</div>';
-  h += heute.length ? heute.map(x =>
-    '<div class="karte heute"><h2>' + esc(x.titel) + '</h2><div class="zeit">Abgabe bis ' + uhr(x.e) + ' Uhr</div>' +
-    '<div class="reihe">' + (x.link ? '<a class="btn main" href="' + esc(x.link) + '">Test öffnen</a>' : '') +
-    (x.formular ? '<a class="btn" href="' + esc(x.formular) + '">Code senden</a>' : '') + '</div></div>').join("")
+  const apps = I.filter(x => x.klasse === id && x.art === "app");
+  let h = '<div class="eb">Heute' + (offen.length ? ' · ' + uhr(offen[0].a) + '–' + uhr(offen[0].e) : '') + '</div>';
+  h += offen.length ? offen.map(x =>
+    '<button class="hero" data-t="' + x.nr + '"><div class="pl">' + play + '</div><div><b>' + esc(x.titel) + '</b>' +
+    (x.hinweis ? '<span>' + esc(x.hinweis) + '</span>' : '') + '<div class="go">Jetzt starten ›</div></div></button>' +
+    '<div class="chips"><span class="chip">bis ' + uhr(x.e) + ' Uhr</span>' + (x.dauer ? '<span class="chip">' + esc(x.dauer) + '</span>' : '') + '</div>').join("")
     : '<div class="leer">Gerade ist kein Test offen. Wenn es losgeht, erscheint er hier.</div>';
-  if (apps.length) h += '<div class="lab">Apps zum Üben</div><div class="kacheln">' +
-    apps.map(x => '<a class="kachel" href="' + esc(x.link) + '">' + esc(x.titel) + '</a>').join("") + '</div>';
-  if (fertig.length) h += '<div class="lab">Erledigt</div><div class="liste">' +
-    fertig.map(x => '<div class="erledigt"><b>✓</b>' + esc(x.titel) + ' · ' + tag(x.e) + '</div>').join("") + '</div>';
+  if (apps.length) h += '<div class="eb">Apps zum Üben</div><div class="kg">' + apps.map(x =>
+    '<a class="ap" href="' + esc(x.link) + '"><div class="ic">' + esc((x.titel || "?").charAt(0)) + '</div><b>' + esc(x.titel) + '</b>' +
+    (x.info ? '<span>' + esc(x.info) + '</span>' : '') + '</a>').join("") + '</div>';
+  if (fertig.length) h += '<div class="eb">Erledigt</div>' + fertig.map(x =>
+    '<div class="dn"><span class="h">✓</span>' + esc(x.titel) + ' · ' + tag(x.e) + '</div>').join("");
   V.innerHTML = h;
-  document.getElementById("zur").onclick = () => { location.hash = ""; };
+  V.querySelectorAll("[data-t]").forEach(b => b.onclick = () => { location.hash = id + "/test" + b.dataset.t; });
+}
+
+function test(id, nr) {
+  const x = I[nr], k = K.find(y => y.id === id);
+  if (!x || !k) { location.hash = id || ""; return; }
+  kopf("Test", "‹ " + k.name, id);
+  V.innerHTML = '<div class="eb">So geht’s</div><h1 style="font-size:24px">In 3 Schritten fertig</h1>' +
+    '<div class="st"><span class="n">1</span>Test machen' + (x.hinweis ? ' – ' + esc(x.hinweis) : '') + '</div>' +
+    '<div class="st"><span class="n">2</span>Am Ende auf „Kopieren“ tippen</div>' +
+    '<div class="st"><span class="n">3</span>„Code senden“ → einfügen → „Absenden“</div>' +
+    '<div class="unten">' +
+    (x.link ? '<a class="btn p" href="' + esc(x.link) + '">Test öffnen</a>' : '') +
+    (x.formular ? '<a class="btn" href="' + esc(x.formular) + '">Code senden</a>' : '') +
+    '<div class="fuss">Abgabe bis ' + uhr(new Date(x.bis)) + ' Uhr · Geht es am Handy nicht: am PC oder Laptop geht es sicher.</div></div>';
 }
 
 function zeige() {
-  const id = location.hash.replace("#", "");
-  if (id) klasse(id); else start();
+  const [id, t] = location.hash.replace("#", "").split("/");
+  if (!id) start();
+  else if (t && t.startsWith("test")) test(id, +t.slice(4));
+  else klasse(id);
 }
 
 function anleitung() {
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent);
+  const s = ios ? ["In Safari unten auf „Teilen“ tippen", "„Zum Home-Bildschirm“ wählen", "„Hinzufügen“ – fertig"]
+                : ["Im Browser oben rechts auf das Menü ⋮ tippen", "„App installieren“ oder „Zum Startbildschirm“", "Bestätigen – fertig"];
   const bg = document.createElement("div");
   bg.className = "bg";
-  bg.innerHTML = '<div class="pop"><h3>LernWerk aufs Handy</h3>' +
-    (ios
-      ? '<div class="schritt"><i>1</i>In Safari unten auf „Teilen“ tippen</div><div class="schritt"><i>2</i>„Zum Home-Bildschirm“ wählen</div><div class="schritt"><i>3</i>„Hinzufügen“ – fertig</div>'
-      : '<div class="schritt"><i>1</i>Im Browser oben rechts auf das Menü ⋮ tippen</div><div class="schritt"><i>2</i>„App installieren“ oder „Zum Startbildschirm“</div><div class="schritt"><i>3</i>Bestätigen – fertig</div>') +
-    '<div class="hinweis">Keine Anmeldung nötig. Danach hast du LernWerk als Symbol auf dem Handy.</div>' +
-    '<button class="btn main" id="ok">Alles klar</button></div>';
+  bg.innerHTML = '<div class="pop"><h3>LernWerk aufs Handy</h3>' + s.map((t, i) => '<div class="st"><span class="n">' + (i + 1) + '</span>' + t + '</div>').join("") +
+    '<div class="fuss">Keine Anmeldung nötig. Danach hast du LernWerk als Symbol auf dem Handy.</div><button class="btn p" id="ok">Alles klar</button></div>';
   document.body.appendChild(bg);
   bg.onclick = e => { if (e.target === bg || e.target.id === "ok") bg.remove(); };
 }
 
-document.getElementById("install").onclick = anleitung;
+document.getElementById("home").onclick = () => { location.hash = ""; };
 window.addEventListener("hashchange", zeige);
-if (!location.hash && get("lw-klasse")) location.hash = get("lw-klasse");
+if (!location.hash && get("lw-klasse") && !sessionStorage.getItem("lw-da")) location.hash = get("lw-klasse");
+try { sessionStorage.setItem("lw-da", "1"); } catch (e) {}
 zeige();
-setInterval(() => { if (location.hash) klasse(location.hash.slice(1)); }, 60000);
+setInterval(() => { if (/^#[a-z0-9]+$/.test(location.hash)) zeige(); }, 60000);
 
 if (window.LWFarben) LWFarben.init({
   key: "schule",
-  map: p => "--bg:" + p.bg + ";--paper:" + p.surface + ";--soft:" + p.surface2 + ";--ink:" + p.ink + ";--muted:" + p.ink3 + ";--line:" + p.line,
+  map: p => "--bg:" + p.bg + ";--surface:" + p.surface + ";--surface-2:" + p.surface2 + ";--ink:" + p.ink + ";--ink-2:" + p.ink2 + ";--ink-3:" + p.ink3 + ";--line:" + p.line + ";--accent:" + p.accent + ";--accent-ink:" + p.accentInk + ";--accent-soft:" + p.accentSoft,
   place: b => { document.getElementById("farbe").appendChild(b); return true; }
 });
 }
