@@ -15,6 +15,12 @@ window.LW_KLASSEN = [
    link: Pfad im Repo, z. B. "mk10a/bohren.html"; formular: Link "Code senden" (nur Tests)
    hinweis (z. B. "Arbeitsheft darf neben dir liegen"), dauer (z. B. "ca. 25 Min"), info (Untertitel bei Apps) – alles freiwillig */
 window.LW_INHALT = [
+  { klasse: "mk10a", art: "test", titel: "Querbeet: Prüfen, Bohren, Gewinde", hinweis: "Arbeitsheft Kfz darf neben dir liegen", dauer: "ca. 35–45 Min",
+    von: "2026-12-18T09:35", bis: "2026-12-18T10:30", link: "mk10a/querbeet.html",
+    formular: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=98OpYNCNPEOwKptWcy6FPu2QHfCKwPlEosSFWDfudJ9URTI0WEhWWkVaQ0s4R1o5N1JGUE9OMUNGUi4u" },
+  { klasse: "m10a", art: "test", titel: "Fräsen, Nut fräsen, Reiben", hinweis: "Die drei Arbeitsblätter neben dich legen und nebenbei verbessern", dauer: "ca. 80–90 Min",
+    von: "2026-12-18T11:25", bis: "2026-12-18T13:05", link: "m10a/fraesen-nut-reiben.html",
+    formular: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=98OpYNCNPEOwKptWcy6FPu2QHfCKwPlEosSFWDfudJ9UQVhUNjlIT0w0TFIyMUdEODg0RkdDWEdZSC4u" },
   { klasse: "mk10a", art: "test", titel: "Test Bohren & Drehzahl", hinweis: "Arbeitsheft darf neben dir liegen",
     von: "2026-12-14T08:10", bis: "2026-12-14T09:40", link: "", formular: "" },
   { klasse: "m10a", art: "test", titel: "Test Anreißen, Bohren, Gewinde", hinweis: "Arbeitsblatt darf neben dir liegen",
