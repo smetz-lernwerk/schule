@@ -16,7 +16,7 @@ window.LW_KLASSEN = [
    hinweis (z. B. "Arbeitsheft darf neben dir liegen"), dauer (z. B. "ca. 25 Min"), info (Untertitel bei Apps) – alles freiwillig */
 window.LW_INHALT = [
   { klasse: "mk10b", art: "test", titel: "Gewinde: schneiden und reparieren", hinweis: "Arbeitsheft auf – Lösungssätze ins Heft schreiben", dauer: "ca. 60–80 Min",
-    von: "2026-12-21T07:45", bis: "2026-12-21T09:45", link: "mk10b/gewinde.html",
+    von: "2026-12-21T08:05", bis: "2026-12-21T09:45", link: "mk10b/gewinde.html",
     formular: "https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=98OpYNCNPEOwKptWcy6FPu2QHfCKwPlEosSFWDfudJ9UM01VOEM0WVFJWElBRUdDSFRMVlc1VTc3RC4u" },
   { klasse: "mk10a", art: "test", titel: "Querbeet: Prüfen, Bohren, Gewinde", hinweis: "Arbeitsheft Kfz darf neben dir liegen", dauer: "ca. 35–45 Min",
     von: "2026-12-18T09:35", bis: "2026-12-18T10:30", link: "mk10a/querbeet.html",
