@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gewinde · MK10b · LernWerk</title>
+<style>
+:root{--bg:#f3f2ee;--paper:#ffffff;--ink:#22211f;--muted:#6b6a64;--line:#c9c7bf;--soft:#efeee9;--red:#d23c3c;--redsoft:#f8d3d3;--ok:#2f7d32;--oksoft:#e3f1e0;--warn:#b26a00;--sel:#2b5fa6;--selsoft:#dce8f7}
+html[data-farbe="dunkel"],html[data-farbe="auto-dunkel"]{--bg:#1c1c1e;--paper:#2a2a2c;--ink:#f0efeb;--muted:#a8a69f;--line:#4a4946;--soft:#353537;--redsoft:#5a2626;--oksoft:#23402a;--ok:#7cc983;--selsoft:#24384f;--sel:#8db8ec;--red:#ef7a7a}
+html[data-farbe="gruen"]{--bg:#e4ede5;--paper:#f8fbf8;--ink:#1f2b22;--soft:#eaf1eb;--line:#bccbbf}
+html[data-farbe="warm"]{--bg:#f3e6e1;--paper:#fdf7f4;--ink:#2c2220;--soft:#f6ebe7;--line:#d6c3bc}
+html[data-farbe="blau"]{--bg:#e2eaf4;--paper:#f8fbff;--ink:#1c2633;--soft:#e9eff7;--line:#bfcbdb}
+html[data-farbe="salbei"]{--bg:#e1e7dc;--paper:#f5f7f2;--ink:#262b23;--soft:#e9ede5;--line:#c2cbbb}
+html[data-farbe="sand"]{--bg:#eee4d2;--paper:#fcf8ee;--ink:#2d271d;--soft:#f3ecdf;--line:#d4c8b2}
+html[data-farbe="lavendel"]{--bg:#e9e5f2;--paper:#f9f7fd;--ink:#26222f;--soft:#efecf6;--line:#cbc4da}
+html[data-farbe="nacht"]{--bg:#0f1624;--paper:#1a2333;--ink:#e6ebf2;--muted:#9aa6b8;--line:#344257;--soft:#222d40;--redsoft:#4d2430;--oksoft:#1f3b2c;--ok:#7cc983;--selsoft:#22385a;--sel:#8db8ec;--red:#ef7a7a}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Century Gothic","CenturyGothic","URW Gothic","Avant Garde","Futura",Avenir,sans-serif}
+body{display:flex;justify-content:center}
+#app{width:100%;max-width:560px;height:100dvh;display:flex;flex-direction:column;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 8px}
+.brand{font-size:12px;color:var(--muted)}
+.rund{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.steps{display:flex;gap:4px;margin:0 2px 8px}
+.steps div{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+.steps i{display:block;height:6px;border-radius:3px;background:var(--soft);border:1px solid var(--line);margin-bottom:3px}
+.steps .done i{background:var(--ok);border-color:var(--ok)}
+.steps .cur i{background:var(--ink);border-color:var(--ink)}
+.steps .cur{color:var(--ink);font-weight:bold}
+.paper{flex:1;min-height:0;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 13px 10px;overflow-y:auto;scrollbar-gutter:stable;display:flex;flex-direction:column;gap:8px}
+.kicker{font-size:12px;color:var(--muted);display:flex;justify-content:space-between}
+h1{font-size:22px;margin:0;line-height:1.2;font-weight:bold}
+h2{font-size:17px;margin:0;line-height:1.25;font-weight:bold}
+p{margin:0;font-size:15px;line-height:1.5}
+.box{border:1.5px solid var(--line);border-radius:10px;padding:10px 11px;font-size:15px;line-height:1.5}
+.box.rot{border-color:var(--red)}
+.sym{display:inline-flex;width:20px;height:20px;border:1.5px solid var(--ink);align-items:center;justify-content:center;font-size:12px;margin-right:7px;vertical-align:-4px;flex:none}
+.s1{background:#7a7975;color:#fff}.s2{border-radius:50%;background:#dddcd6;color:#222}.s3{border-radius:10px;width:30px;background:#fff;color:#222}
+.op{font-weight:bold}
+.small{font-size:12px;color:var(--muted);line-height:1.4}
+footer{display:flex;gap:8px;padding-top:10px}
+.btn{flex:1;min-height:48px;border-radius:12px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font:inherit;font-size:16px;cursor:pointer;padding:6px 10px}
+.btn.main{background:var(--ink);color:var(--paper);font-weight:bold}
+.btn.klein{flex:0 0 auto;min-width:48px}
+.btn:active{transform:scale(.98)}
+.opt{display:flex;align-items:flex-start;gap:10px;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;line-height:1.35;padding:7px 10px;cursor:pointer}
+.opt .dot{flex:none;width:18px;height:18px;border-radius:50%;border:1.5px solid var(--muted);margin-top:1px}
+.opt.sel{border-color:var(--sel);background:var(--selsoft)}.opt.sel .dot{border:6px solid var(--sel)}
+.opt.richtig{border-color:var(--ok);background:var(--oksoft)}
+.opt.falsch{border-color:var(--red);background:var(--redsoft)}
+.liste{display:flex;flex-direction:column;gap:6px}
+.fb{border-radius:10px;padding:9px 11px;font-size:14px;line-height:1.45;min-height:44px}
+.fb.ok{background:var(--oksoft);color:var(--ok);border:1px solid var(--ok)}
+.fb.no{background:var(--redsoft);border:1px solid var(--red)}
+.fb.leer{border:1px dashed transparent}
+.pool{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;min-height:40px}
+.chip{border:1.5px solid var(--line);background:var(--soft);color:var(--ink);border-radius:9px;padding:7px 10px;font:inherit;font-size:14px;cursor:pointer;line-height:1.2}
+.chip.sel{border-color:var(--sel);background:var(--selsoft);box-shadow:0 0 0 2px var(--sel) inset}
+.slot{border:1.5px dashed var(--muted);border-radius:9px;min-height:40px;display:flex;align-items:center;justify-content:center;font-size:14px;text-align:center;padding:4px 6px;cursor:pointer;background:var(--paper);line-height:1.2}
+.slot.voll{border-style:solid;border-color:var(--ink)}
+.slot.richtig{border-color:var(--ok);background:var(--oksoft)}
+.slot.falsch{border-color:var(--red);background:var(--redsoft)}
+.zeile{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:8px;align-items:center;font-size:14px;line-height:1.3}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;font-size:14px}
+.tg{border:1.5px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit;font-size:13px;padding:8px 8px;cursor:pointer}
+.tg.sel{border-color:var(--sel);background:var(--selsoft)}
+.tg.richtig{border-color:var(--ok);background:var(--oksoft)}.tg.falsch{border-color:var(--red);background:var(--redsoft)}
+.ord{display:flex;align-items:center;gap:10px;border:1.5px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--paper);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer;line-height:1.35;width:100%}
+.ord .nr{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px dashed var(--muted);display:flex;align-items:center;justify-content:center;font-weight:bold}
+.ord.gesetzt .nr{border-style:solid;border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.ord.richtig{border-color:var(--ok);background:var(--oksoft)}.ord.falsch{border-color:var(--red);background:var(--redsoft)}
+.zahl{display:flex;align-items:center;justify-content:center;gap:10px;border:1.5px solid var(--ink);border-radius:12px;padding:12px;font-size:26px;font-weight:bold;cursor:pointer;background:var(--paper);color:var(--ink);width:100%;font-family:inherit}
+.zahl .ph{color:var(--muted);font-weight:normal;font-size:16px}
+.tab{width:100%;border-collapse:collapse;font-size:14px}
+.tab td,.tab th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+.tab th{font-size:12px;color:var(--muted);font-weight:normal}
+.tab tr.hl td,.tab td.hl{color:var(--red);font-weight:bold}
+.tab.quer td{text-align:center;padding:5px 2px}.tab.quer th{white-space:normal;width:24%;line-height:1.2}
+.platte{border:2px solid var(--ink);border-radius:6px;padding:10px 6px 8px;background:var(--soft)}
+.prow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;text-align:center;font-size:12px}
+.loch{border-radius:50%;border:2px solid var(--ink);margin:4px auto 0;background:var(--paper)}
+.ovl{position:relative}
+.ovl svg{display:block;width:100%;height:auto}
+.ovl .slot{position:absolute;font-size:12px;min-height:34px;padding:2px 4px}
+svg text{font-family:inherit}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:20;padding:16px}
+.mbox{background:var(--paper);color:var(--ink);border-radius:16px;padding:16px;width:100%;max-width:360px;display:flex;flex-direction:column;gap:12px;border:1px solid var(--line)}
+.raeder{display:flex;justify-content:center;align-items:center;gap:6px;position:relative}
+.rad{height:150px;width:52px;overflow-y:scroll;scroll-snap-type:y mandatory;border:1.5px solid var(--line);border-radius:10px;scrollbar-width:none;background:var(--soft)}
+.rad::-webkit-scrollbar{display:none}
+.rad div{height:50px;display:flex;align-items:center;justify-content:center;font-size:26px;scroll-snap-align:center}
+.rad .pad{scroll-snap-align:none}
+.rad.blass div{color:var(--muted)}
+.fenster{position:absolute;left:0;right:0;top:50px;height:50px;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);pointer-events:none}
+.komma{font-size:30px;font-weight:bold}
+.farben{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fk{border:1.5px solid var(--line);border-radius:10px;padding:6px;font:inherit;font-size:12px;cursor:pointer;display:flex;flex-direction:column;gap:5px;align-items:center;background:transparent;color:var(--ink)}
+.fk.sel{border-color:var(--sel);box-shadow:0 0 0 2px var(--sel) inset}
+.fk span{display:block;width:100%;height:28px;border-radius:6px;border:1px solid rgba(0,0,0,.15)}
+.codebox{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;border:1.5px solid var(--ink);border-radius:10px;padding:10px;user-select:all;-webkit-user-select:all;background:var(--soft)}
+.bar{display:grid;grid-template-columns:120px minmax(0,1fr) 54px;gap:8px;align-items:center;font-size:13px}
+.bar i{display:block;height:8px;border-radius:4px;background:var(--soft);overflow:hidden;border:1px solid var(--line)}
+.bar i b{display:block;height:100%;background:var(--ok)}
+input.name{width:100%;font:inherit;font-size:17px;padding:10px 12px;border-radius:10px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink)}
+.err{color:var(--red);font-size:13px;min-height:18px}
+.tipp{font-size:13px;color:var(--muted)}
+@media (min-width:900px) and (min-height:700px){#app{zoom:1.15;height:calc(100dvh / 1.15);max-width:600px}}
+.ovl{width:100%;max-width:calc(32vh * 1.565);margin:0 auto}
+
+.cat.c4{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px 4px}.cat.c4>span{grid-column:1/-1;font-size:13px}.cat.c4 .tg{padding:4px 2px;font-size:11px}
+.cat.c3{grid-template-columns:repeat(3,minmax(0,1fr));gap:3px 4px}.cat.c3>span{grid-column:1/-1;font-size:13px}.cat.c3 .tg{padding:4px 2px;font-size:12px}
+.liste.g2{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bruch{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.25;margin:0 2px}
+.bruch span:first-child{border-bottom:1.5px solid currentColor;padding:0 4px}
+.bruch span:last-child{padding:0 4px}
+.steps div{font-size:9px}
+.tab td svg{display:block;width:100%;height:auto}
+.box .small{display:inline}
+.codebox.kurz{font-size:10px;line-height:1.3;max-height:80px;overflow:hidden;padding:7px}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <span class="brand">LernWerk · S. Metz</span>
+    <span style="display:flex;gap:8px">
+      <button class="rund" id="btnCode" aria-label="Mein Code" title="Mein Code"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg></button>
+      <button class="rund" id="btnFarbe" aria-label="Farbe wählen" title="Farbe wählen"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21a9 9 0 1 1 0-18c4.97 0 9 3.58 9 8 0 2.21-1.79 4-4 4h-1.8a1.8 1.8 0 0 0-1.27 3.07A1.8 1.8 0 0 1 12 21z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/></svg></button>
+    </span>
+  </header>
+  <div class="steps" id="steps"></div>
+  <main class="paper" id="seite"></main>
+  <footer id="fuss"></footer>
+</div>
+<div id="modal"></div>
+<script>/* qrcode-generator (c) Kazuhiko Arase, MIT */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+
+<script>
+"use strict";
+/* ===================== Grunddaten ===================== */
+const STATIONEN=["Ansenken und Größen","Kernlochbohrer","Gewindebohrersatz","Schaden an der Spindel","Gewinde reparieren","Maße und Gründe","Abschlusstest","★ Werkstatt-Fälle"];
+const KURZ=["1","2","3","4","5","6","Test","\u2605"];
+const NST=6,ST_TEST=6,ST_ZUS=7,TESTN=10;
+const KEY="lw-gewinde-mk10b-v1";
+const FRIST="Montag, 21.12., Ende der 2. Stunde";
+const NREIHE=[11.2,14,18,22.4,28,35.5,45,56,71,90,112,140,180,224,280,355,450,560,710,900,1120,1400,1800,2240,2800,3550,4500,5600];
+const fmt=(x,dez)=>{const f=Math.pow(10,dez==null?2:dez);return (Math.round(x*f)/f).toString().replace(".",",");};
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])).replace(/(\d) (mm|m\/min|1\/min|°)/g,"$1 $2");}
+const vc=(t)=>`v<sub>c</sub>${t||""}`;
+
+/* ===================== Bilder ===================== */
+const IMG={};const BILD={};
+/* ===================== Aufgaben ===================== */
+const T={};
+function add(id,def){def.id=id;T[id]=def;}
+add("1a",{"type": "mc", "pts": 2, "sym": 3, "op": "Begründe", "q": "Die Kernbohrung für M16 ist gebohrt und entgratet. Warum wird die Bohrung danach mit einem Senker angesenkt?", "opts": ["Durch die Senkung kann der Gewindebohrer besser greifen (anschneiden)", "Damit das Gewinde tiefer wird", "Damit man weniger Schneidöl braucht", "Damit die Bohrung größer wird"], "ok": 0, "tipp": "Heft, Seite „Gewinde schneiden“ – 1. Aufgabe", "st": 0});
+add("1b",{"type": "mc", "pts": 1, "sym": 1, "op": "Kreuze an", "q": "Was passiert, wenn du nicht ansenkst?", "opts": ["Der Gewindebohrer greift schlecht und der erste Gewindegang reißt leicht aus", "Nichts – Senken ist nur Verzierung", "Der Gewindebohrer bricht sofort", "Das Gewinde wird zu groß"], "ok": 0, "tipp": "Heft, Seite „Gewinde schneiden“ – 1. Aufgabe", "st": 0});
+add("1c",{"type": "assign", "layout": "liste", "pts": 5, "sym": 1, "op": "Benenne", "q": "Benenne die Größen am Gewinde (Bild im Heft). Erst den Begriff antippen, dann die Zeile. Einer bleibt übrig.", "slots": [{"a": "Nenndurchmesser", "lab": "oben links – größter Durchmesser, außen über die Spitzen"}, {"a": "Kerndurchmesser", "lab": "oben rechts – kleinster Durchmesser, im Gewindegrund"}, {"a": "Flankenwinkel", "lab": "links – Winkel zwischen zwei Flanken"}, {"a": "Steigung", "lab": "rechts – Abstand von Spitze zu Spitze"}, {"a": "Flankendurchmesser", "lab": "unten rechts – Durchmesser in der Mitte der Flanken"}], "chips": ["Nenndurchmesser", "Kerndurchmesser", "Flankenwinkel", "Steigung", "Flankendurchmesser", "Gewindetiefe"], "tipp": "Heft, Seite „Gewinde schneiden“ – 2. Aufgabe, Bild", "st": 0});
+add("1d",{"type": "mc", "pts": 1, "sym": 1, "op": "Kreuze an", "q": "Wie groß ist der Flankenwinkel beim metrischen ISO-Gewinde?", "opts": ["60°", "55°", "90°", "118°"], "ok": 0, "tipp": "Tabellenbuch, metrisches ISO-Gewinde", "st": 0});
+add("1e",{"type": "mc", "pts": 1, "sym": 2, "op": "Erkläre", "q": "Was bedeutet die Steigung P bei M10 = 1,5 mm?", "opts": ["Bei einer Umdrehung schraubt sich die Schraube 1,5 mm weiter", "Das Gewinde ist 1,5 mm tief", "Der Kerndurchmesser ist 1,5 mm", "Die Schraube ist 1,5 cm lang"], "ok": 0, "tipp": "", "st": 0});
+add("2a",{"type": "mc", "pts": 1, "sym": 1, "op": "Gib an", "q": "Wie findest du den Kernlochdurchmesser für ein Innengewinde?", "opts": ["Tabellenbuch: Kernlochbohrer ≈ Nenndurchmesser minus Steigung", "Nenndurchmesser plus 1 mm", "Immer die Hälfte des Nenndurchmessers", "Genau den Nenndurchmesser bohren"], "ok": 0, "tipp": "Tabellenbuch, metrisches ISO-Gewinde: Spalte Kernlochbohrer", "st": 1});
+add("2b",{"type": "num", "pts": 1, "sym": 2, "op": "Ermittle", "fix": {"q": "Welchen Bohrdurchmesser wählst du für das Innengewinde M5?", "a": 4.2, "tol": 0.001, "unit": "mm", "lab": "Kernlochbohrer", "rad": {"i": 2, "d": 1}, "dez": 1, "hint": "M5: Steigung P = 0,8 mm – Nenn-Ø minus Steigung", "lsg": "M5: Kernlochbohrer Ø 4,2 mm"}, "st": 1});
+add("2c",{"type": "num", "pts": 1, "sym": 2, "op": "Ermittle", "fix": {"q": "Welchen Bohrdurchmesser wählst du für das Innengewinde M6?", "a": 5.0, "tol": 0.001, "unit": "mm", "lab": "Kernlochbohrer", "rad": {"i": 2, "d": 1}, "dez": 1, "hint": "M6: Steigung P = 1 mm – Nenn-Ø minus Steigung", "lsg": "M6: Kernlochbohrer Ø 5,0 mm"}, "st": 1});
+add("2d",{"type": "num", "pts": 1, "sym": 2, "op": "Ermittle", "fix": {"q": "Welchen Bohrdurchmesser wählst du für das Innengewinde M8?", "a": 6.8, "tol": 0.001, "unit": "mm", "lab": "Kernlochbohrer", "rad": {"i": 2, "d": 1}, "dez": 1, "hint": "M8: Steigung P = 1,25 mm – Nenn-Ø minus Steigung", "lsg": "M8: Kernlochbohrer Ø 6,8 mm"}, "st": 1});
+add("2e",{"type": "num", "pts": 1, "sym": 2, "op": "Ermittle", "fix": {"q": "Welchen Bohrdurchmesser wählst du für das Innengewinde M10?", "a": 8.5, "tol": 0.001, "unit": "mm", "lab": "Kernlochbohrer", "rad": {"i": 2, "d": 1}, "dez": 1, "hint": "M10: Steigung P = 1,5 mm – Nenn-Ø minus Steigung", "lsg": "M10: Kernlochbohrer Ø 8,5 mm"}, "st": 1});
+add("2f",{"type": "num", "pts": 1, "sym": 2, "op": "Ermittle", "fix": {"q": "Welchen Bohrdurchmesser wählst du für das Innengewinde M16?", "a": 14.0, "tol": 0.001, "unit": "mm", "lab": "Kernlochbohrer", "rad": {"i": 2, "d": 1}, "dez": 1, "hint": "M16: Steigung P = 2 mm – Nenn-Ø minus Steigung", "lsg": "M16: Kernlochbohrer Ø 14,0 mm"}, "st": 1});
+add("2g",{"type": "mc", "pts": 2, "sym": 3, "op": "Beurteile", "q": "Du bohrst für M8 aus Versehen mit Ø 8 mm. Was passiert?", "opts": ["Das Gewinde wird viel zu flach – die Schraube hält nicht", "Das Gewinde wird besonders fest", "Der Gewindebohrer bricht sicher ab", "Nichts, das passt genau"], "ok": 0, "tipp": "", "st": 1});
+add("3a",{"type": "order", "pts": 3, "sym": 1, "op": "Bringe in die Reihenfolge", "q": "In welcher Reihenfolge verwendest du die drei Gewindebohrer?", "items": ["Vorschneider", "Mittelschneider", "Fertigschneider"], "tipp": "Heft, Seite „Gewinde schneiden“ – 3. Aufgabe", "st": 2});
+add("3b",{"type": "cat", "pts": 3, "sym": 1, "op": "Ordne zu", "q": "Wie ist der Gewindebohrer gekennzeichnet?", "cats": ["1 Ring", "2 Ringe", "3 Ringe oder kein Ring"], "items": [["Vorschneider", 0], ["Mittelschneider", 1], ["Fertigschneider", 2]], "tipp": "Heft, Seite „Gewinde schneiden“ – 3. Aufgabe", "st": 2});
+add("3c",{"type": "mc", "pts": 1, "sym": 2, "op": "Erkläre", "q": "Woran erkennst du im Bild den Vorschneider noch?", "opts": ["Er hat den längsten Anschnitt und die flachsten Gewindezähne", "Er ist der längste Bohrer", "Er hat kein Gewinde", "Er hat einen Vierkant"], "ok": 0, "tipp": "Heft, Seite „Gewinde schneiden“ – 3. Aufgabe, Lupe rechts", "st": 2});
+add("3d",{"type": "mc", "pts": 1, "sym": 1, "op": "Kreuze an", "q": "Womit prüfst du, ob der Gewindebohrer senkrecht angesetzt ist?", "opts": ["mit einem Winkel", "mit dem Messschieber", "mit der Fühlerlehre", "nach Gefühl"], "ok": 0, "tipp": "Heft, Seite „Gewinde schneiden“ – Hinweis-Kasten", "st": 2});
+add("3e",{"type": "mc", "pts": 1, "sym": 1, "op": "Kreuze an", "q": "Welches Schmiermittel nimmst du bei Stahl für eine gute Oberfläche?", "opts": ["Schneidöl", "Wasser", "Fett aus der Tube", "kein Schmiermittel"], "ok": 0, "tipp": "Heft, Seite „Gewinde schneiden“ – Hinweis-Kasten", "st": 2});
+add("3f",{"type": "mc", "pts": 1, "sym": 1, "op": "Kreuze an", "q": "Was machst du nach dem Gewindeschneiden mit dem Werkstück?", "opts": ["reinigen (Späne und Öl entfernen)", "sofort lackieren", "härten", "nichts"], "ok": 0, "tipp": "Heft, Seite „Gewinde schneiden“ – Hinweis-Kasten", "st": 2});
+add("4a",{"type": "mc", "pts": 2, "sym": 3, "op": "Begründe", "q": "Die Spindel blockiert in der Spindelmutter, das Gewinde der Spindel ist zerdrückt. Was könnte die Ursache sein?", "opts": ["Die Spindel wurde ohne Schutzbacken in den Schraubstock gespannt", "Zu viel Schneidöl", "Die Mutter war zu sauber", "Die Spindel wurde zu langsam gedreht"], "ok": 0, "tipp": "Heft, Seite „Gewinde schneiden“ – 4. Aufgabe, Bild der Spindel", "st": 3});
+add("4b",{"type": "mc", "pts": 1, "sym": 2, "op": "Gib an", "q": "Wie behebst du den Schaden?", "opts": ["Gewinde der Spindel nachschneiden", "Die Mutter mit dem Hammer aufdrehen", "Die Spindel anschweißen", "Mehr Kraft beim Eindrehen"], "ok": 0, "tipp": "Heft, Seite „Gewinde schneiden“ – 4. Aufgabe", "st": 3});
+add("4c",{"type": "assign", "layout": "liste", "pts": 2, "sym": 1, "op": "Benenne", "q": "Benenne die Werkzeuge im Bild (Außengewinde schneiden). Einer bleibt übrig.", "slots": [{"a": "Schneideisen", "lab": "rechts – das runde Teil mit den Schneiden"}, {"a": "Schneideisenhalter", "lab": "unten – der Halter mit den Griffen"}], "chips": ["Schneideisen", "Schneideisenhalter", "Windeisen"], "tipp": "Heft, Seite „Gewinde schneiden“ – letztes Bild", "st": 3});
+add("4d",{"type": "mc", "pts": 1, "sym": 2, "op": "Kreuze an", "q": "Womit schneidest du ein Außengewinde, womit ein Innengewinde?", "opts": ["außen: Schneideisen · innen: Gewindebohrer", "außen: Gewindebohrer · innen: Schneideisen", "beides mit dem Gewindebohrer", "beides mit dem Schneideisen"], "ok": 0, "tipp": "", "st": 3});
+add("5a",{"type": "assign", "layout": "liste", "pts": 5, "sym": 1, "op": "Benenne", "q": "Neue Seite „Gewinde reparieren“: Benenne die Werkzeuge im Bild.", "slots": [{"a": "Kernlochbohrer", "lab": "A – Spiralbohrer zum Aufbohren"}, {"a": "Gewindebohrer", "lab": "B – schneidet das Reparaturgewinde"}, {"a": "Sitzfräser", "lab": "C – mit Absatz, senkt das Kernloch an"}, {"a": "Eindrehwerkzeug", "lab": "D – dreht den Einsatz ein"}, {"a": "Gewindeeinsätze", "lab": "E – die Buchsen bzw. Drahtspiralen"}], "chips": ["Kernlochbohrer", "Gewindebohrer", "Sitzfräser", "Eindrehwerkzeug", "Gewindeeinsätze", "Schneideisen"], "tipp": "Heft, Seite „Gewinde reparieren“ – 1. Aufgabe", "st": 4});
+add("5b",{"type": "mc", "pts": 1, "sym": 2, "op": "Kreuze an", "q": "Für welchen Gewindebohrer gilt die Größe aus dem Tabellenbuch?", "opts": ["für das größere Reparaturgewinde (Außen-Ø des Einsatzes)", "für das alte, kaputte Gewinde M10", "für die Schraube", "für den Sitzfräser"], "ok": 0, "tipp": "Heft, Seite „Gewinde reparieren“ – 1. Aufgabe", "st": 4});
+add("5c",{"type": "order", "pts": 6, "sym": 2, "op": "Bringe in die Reihenfolge", "q": "Bring die Arbeitsschritte der Reparatur in die richtige Reihenfolge.", "items": ["Gewinde mit Kernlochbohrer aufbohren", "Kernloch mit Sitzfräser ansenken", "Gewinde mit Gewindebohrer schneiden", "Späne und Öl ausblasen", "Gewindeeinsatz von Hand ansetzen und einige Umdrehungen eindrehen", "Gewindeeinsatz mit Eindrehwerkzeug bündig einschrauben"], "tipp": "Heft, Seite „Gewinde reparieren“ – 2. Aufgabe", "st": 4});
+add("5d",{"type": "assign", "layout": "liste", "pts": 6, "sym": 1, "op": "Ordne zu", "q": "Welche Nummer gehört in welches Bild? Erst die Zahl, dann das Bild.", "slots": [{"a": "1", "lab": "oben links – Spiralbohrer"}, {"a": "6", "lab": "oben Mitte – Sitzfräser"}, {"a": "2", "lab": "oben rechts – Gewindebohrer"}, {"a": "5", "lab": "unten links – Ausblasen"}, {"a": "3", "lab": "unten Mitte – von Hand ansetzen"}, {"a": "4", "lab": "unten rechts – Eindrehwerkzeug"}], "chips": ["1", "2", "3", "4", "5", "6"], "tipp": "Heft, Seite „Gewinde reparieren“ – 2. Aufgabe – die Liste 1. bis 6. steht über den Bildern", "st": 4});
+add("6a",{"type": "num", "pts": 1, "sym": 1, "op": "Ermittle", "fix": {"q": "Das kaputte Gewinde ist M10. Wie groß ist der Nenndurchmesser d?", "a": 10, "tol": 0.001, "unit": "mm", "lab": "d", "rad": {"i": 2, "d": 0}, "dez": 0, "hint": "Die Zahl hinter dem M", "lsg": "d = 10 mm"}, "st": 5});
+add("6b",{"type": "num", "pts": 1, "sym": 2, "op": "Ermittle", "fix": {"q": "Außendurchmesser D des Reparaturgewindes für M10 (Tabellenbuch, Gewindeeinsätze)?", "a": 11.2, "tol": 0.001, "unit": "mm", "lab": "D", "rad": {"i": 2, "d": 1}, "dez": 1, "hint": "Tabellenbuch: Gewindeeinsätze", "lsg": "D = 11,2 mm"}, "st": 5});
+add("6c",{"type": "num", "pts": 1, "sym": 2, "op": "Ermittle", "fix": {"q": "Durchmesser A des Kernlochbohrers für den Einsatz M10?", "a": 10.3, "tol": 0.001, "unit": "mm", "lab": "A", "rad": {"i": 2, "d": 1}, "dez": 1, "hint": "Tabellenbuch: Gewindeeinsätze, Bohrer-Ø", "lsg": "A = 10,3 mm"}, "st": 5});
+add("6d",{"type": "num", "pts": 1, "sym": 2, "op": "Ermittle", "fix": {"q": "Durchmesser der Einfräsung (Sitzfräser) für M10?", "a": 12.9, "tol": 0.001, "unit": "mm", "lab": "Einfräsung Ø", "rad": {"i": 2, "d": 1}, "dez": 1, "hint": "Tabellenbuch: Gewindeeinsätze", "lsg": "Ø 12,9 mm"}, "st": 5});
+add("6e",{"type": "num", "pts": 1, "sym": 2, "op": "Ermittle", "fix": {"q": "Tiefe der Einfräsung?", "a": 2, "tol": 0.001, "unit": "mm", "lab": "Tiefe", "rad": {"i": 1, "d": 0}, "dez": 0, "hint": "Tabellenbuch: Gewindeeinsätze", "lsg": "2 mm"}, "st": 5});
+add("6f",{"type": "mc", "pts": 1, "sym": 2, "op": "Ermittle", "q": "Welche Längen L der Gewindebuchse gibt es für M10?", "opts": ["6,2 mm · 9 mm · 15 mm", "10 mm · 20 mm · 30 mm", "nur 10 mm", "1,5 mm · 3 mm"], "ok": 0, "tipp": "Tabellenbuch: Gewindeeinsätze", "st": 5});
+add("6g",{"type": "cat", "pts": 5, "sym": 2, "op": "Beurteile", "q": "Kann das dazu führen, dass ein Gewinde beschädigt wird oder ausreißt?", "cats": ["ja", "nein"], "items": [["zu hohe Zugbelastung, zu hohes Anzugsdrehmoment", 0], ["Schraube nicht senkrecht angesetzt und eingeschraubt", 0], ["Schraube mit falscher Gewindesteigung eingeschraubt", 0], ["mit dem Drehmomentschlüssel richtig angezogen", 1], ["Gewinde vorher gereinigt", 1]], "tipp": "Heft, Seite „Gewinde reparieren“ – 4. Aufgabe", "st": 5});
+add("t1",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Kernlochbohrer für M8?",opts:["6,8 mm", "8 mm", "7,5 mm", "6 mm"],ok:0});
+add("t2",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Kernlochbohrer für M10?",opts:["8,5 mm", "10 mm", "9 mm", "7,8 mm"],ok:0});
+add("t3",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Warum wird die Kernbohrung angesenkt?",opts:["damit der Gewindebohrer besser greift", "damit das Gewinde tiefer wird", "damit die Bohrung größer wird", "zur Verzierung"],ok:0});
+add("t4",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Reihenfolge im Gewindebohrersatz?",opts:["Vor-, Mittel-, Fertigschneider", "Fertig-, Mittel-, Vorschneider", "Mittel-, Vor-, Fertigschneider", "egal"],ok:0});
+add("t5",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Der Mittelschneider hat …",opts:["2 Ringe", "1 Ring", "3 Ringe", "keine Kennzeichnung"],ok:0});
+add("t6",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Womit prüfst du, ob der Gewindebohrer senkrecht steht?",opts:["mit einem Winkel", "mit dem Messschieber", "nach Gefühl", "mit der Fühlerlehre"],ok:0});
+add("t7",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Schmiermittel bei Stahl?",opts:["Schneidöl", "Wasser", "nichts", "Fett"],ok:0});
+add("t8",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Außengewinde schneidest du mit …",opts:["dem Schneideisen", "dem Gewindebohrer", "dem Sitzfräser", "dem Kernlochbohrer"],ok:0});
+add("t9",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Flankenwinkel beim metrischen ISO-Gewinde?",opts:["60°", "55°", "90°", "45°"],ok:0});
+add("t10",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Abstand von Gewindespitze zu Gewindespitze heißt …",opts:["Steigung", "Flankenwinkel", "Kerndurchmesser", "Gewindetiefe"],ok:0});
+add("t11",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Erster Schritt bei der Gewindereparatur?",opts:["Gewinde mit Kernlochbohrer aufbohren", "Einsatz eindrehen", "Späne ausblasen", "ansenken"],ok:0});
+add("t12",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Womit wird der Gewindeeinsatz bündig eingeschraubt?",opts:["mit dem Eindrehwerkzeug", "mit dem Hammer", "mit dem Schneideisen", "mit der Zange"],ok:0});
+add("t13",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Was kommt direkt vor dem Eindrehen des Einsatzes?",opts:["Späne und Öl ausblasen", "aufbohren", "Gewinde schneiden", "ansenken"],ok:0});
+add("t14",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Warum kann ein Gewinde ausreißen?",opts:["zu hohes Anzugsdrehmoment", "Gewinde gereinigt", "Drehmomentschlüssel benutzt", "Schneidöl verwendet"],ok:0});
+add("t15",{st:ST_TEST,type:"mc",pts:1,sym:1,op:"Kreuze an",q:"Spindel blockiert, Gewinde zerdrückt – Ursache?",opts:["ohne Schutzbacken gespannt", "zu viel Öl", "zu wenig gedreht", "Mutter zu sauber"],ok:0});
+const TESTPOOL=["t1", "t2", "t3", "t4", "t5", "t6", "t7", "t8", "t9", "t10", "t11", "t12", "t13", "t14", "t15"];
+const UR=["Kernloch zu groß gebohrt", "Nicht angesenkt", "Gewindebohrer schief angesetzt", "Ohne Schneidöl geschnitten", "Falsche Reihenfolge im Satz", "Kein Fehler – alles in Ordnung"];const MA=["Kernlochbohrer nach Tabelle (d minus P)", "Vor dem Gewindeschneiden ansenken", "Mit dem Winkel senkrecht ausrichten", "Schneidöl verwenden", "Vor-, Mittel-, Fertigschneider", "Weiterarbeiten – nichts ändern", "Fester drücken", "Mit dem Hammer nachhelfen"];
+function fall(id,text,u,m,ud,md,tp){add(id,{st:ST_ZUS,type:"diag",pts:2,sym:3,op:"Finde den Fehler",q:text,u:[u,...ud],m:[m,...md],tipp:tp||"Lies den Fall genau: Was ist passiert, und was ist die Ursache?"});}
+fall("z1","M8-Gewinde: Die Schraube rutscht durch, das Gewinde ist viel zu flach. Gebohrt wurde mit Ø 8.",UR[0],MA[0],[UR[1],UR[2]],[MA[1],MA[6]]);
+fall("z2","Der erste Gewindegang ist ausgefranst, der Gewindebohrer hat schlecht gegriffen.",UR[1],MA[1],[UR[0],UR[3]],[MA[0],MA[7]]);
+fall("z3","Die Schraube steht schräg aus dem Bauteil heraus.",UR[2],MA[2],[UR[1],UR[4]],[MA[1],MA[6]]);
+fall("z4","Die Gewindeflanken sind rau und eingerissen, der Bohrer hat gequietscht.",UR[3],MA[3],[UR[0],UR[2]],[MA[0],MA[7]]);
+fall("z5","Der Fertigschneider ist abgebrochen – er wurde als Erstes eingedreht.",UR[4],MA[4],[UR[3],UR[2]],[MA[3],MA[6]]);
+fall("z6","Richtig gebohrt, angesenkt, senkrecht, mit Öl, Satz in Reihenfolge – Schraube geht leicht rein.",UR[5],MA[5],[UR[0],UR[1]],[MA[0],MA[1]]);
+const ZUS=["z1","z2","z3","z4","z5","z6"];
+const HEFT={"1b": {"t": "1. Aufgabe – Warum ansenken?", "s": "Durch die Senkung kann der Gewindebohrer besser greifen."}, "1e": {"t": "2. Aufgabe – Größen am Gewinde", "s": "Oben links: <b>Nenndurchmesser</b> · oben rechts: <b>Kerndurchmesser</b> · links: <b>Flankenwinkel</b> · rechts: <b>Steigung</b> · unten rechts: <b>Flankendurchmesser</b>"}, "2f": {"t": "2. Aufgabe – Bohrdurchmesser", "s": "M5 → <b>4,2 mm</b> · M6 → <b>5,0 mm</b> · M8 → <b>6,8 mm</b> · M10 → <b>8,5 mm</b> · M16 → <b>14,0 mm</b>"}, "3c": {"t": "3. Aufgabe – Gewindebohrersatz", "s": "1 <b>Vorschneider – 1 Ring</b> · 2 <b>Mittelschneider – 2 Ringe</b> · 3 <b>Fertigschneider – 3 Ringe oder kein Ring</b>"}, "4b": {"t": "4. Aufgabe – Ursache und Abhilfe", "s": "Ursache: <b>Die Spindel wurde ohne Schutzbacken in den Schraubstock gespannt.</b><br>Abhilfe: <b>Gewinde der Spindel nachschneiden.</b>"}, "4d": {"t": "4. Aufgabe – Werkzeuge", "s": "Rechts: <b>Schneideisen</b> · unten: <b>Schneideisenhalter</b>"}, "5b": {"t": "1. Aufgabe – Werkzeuge", "s": "A <b>Kernlochbohrer</b> · B <b>Gewindebohrer M11,2 × 1</b> · C <b>Sitzfräser</b> · D <b>Eindrehwerkzeug</b> · E <b>Gewindeeinsätze</b>"}, "5d": {"t": "2. Aufgabe – Nummern in die Bilder", "s": "oben: <b>1</b> · <b>6</b> · <b>2</b> &nbsp;&nbsp; unten: <b>5</b> · <b>3</b> · <b>4</b>"}, "6f": {"t": "3. Aufgabe – Maße", "s": "d <b>10</b> · D <b>11,2</b> · A <b>10,3</b> · L <b>6,2; 9; 15</b> · Einfräsung Ø <b>12,9</b> · Tiefe <b>2</b> (alle Maße in mm)"}, "6g": {"t": "4. Aufgabe – Gründe", "s": "• <b>Zu hohe Zugbelastung, zu hohes Anzugsdrehmoment</b><br>• <b>Schraube nicht senkrecht angesetzt und eingeschraubt</b><br>• <b>Schraube mit falscher Gewindesteigung eingeschraubt</b>"}};
+/* ===================== Ablauf ===================== */
+const FLOW=[{k:"start"}];
+const INFOS={"0": ["i1a"], "1": ["i2a"], "2": ["i3a"], "3": ["i4a"], "4": ["i5a"], "5": ["i6a"]};
+for(let st=0;st<NST;st++){INFOS[st].forEach(id=>FLOW.push({k:"info",id,st}));Object.keys(T).filter(id=>T[id].st===st).forEach(id=>{FLOW.push({k:"t",id});if(HEFT[id])FLOW.push({k:"info",id:"h:"+id,st});});FLOW.push({k:"code",st});}
+FLOW.push({k:"info",id:"itest",st:ST_TEST});
+for(let n=0;n<TESTN;n++)FLOW.push({k:"test",n,st:ST_TEST});
+FLOW.push({k:"code",st:ST_TEST},{k:"info",id:"izus",st:ST_ZUS});
+ZUS.forEach(id=>FLOW.push({k:"t",id}));
+FLOW.push({k:"code",st:ST_ZUS},{k:"ende",st:ST_ZUS});
+function stOf(f){if(f.st!=null)return f.st;if(f.id&&T[f.id])return T[f.id].st;return -1;}
+
+/* ===================== Zustand ===================== */
+let S=null;
+function neu(){return {v:1,name:"",t0:0,pos:0,max:0,restarts:0,inst:{},ans:{},res:{},test:null};}
+function laden(){try{const r=localStorage.getItem(KEY);if(r){S=JSON.parse(r);return;}}catch(e){}S=neu();}
+function sichern(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+
+const pick=(a)=>a[Math.floor(Math.random()*a.length)];
+function instanz(key,baseId){
+  if(S.inst[key])return S.inst[key];
+  const d=T[baseId];const I={base:baseId};
+  if(d.type==="mc"){I.order=shuffle(d.opts.map((_,i)=>i));}
+  if(d.type==="assign"){I.chips=shuffle(d.chips.map((_,i)=>i));}
+  if(d.type==="order"){I.order=shuffle(d.items.map((_,i)=>i));}
+  if(d.type==="diag"){I.u=shuffle(d.u.map((_,i)=>i));I.m=shuffle(d.m.map((_,i)=>i));}
+  if(d.type==="num"){
+    I.unit="1/min";I.lab="Drehzahl n";I.rad={i:4,d:0};I.dez=0;
+    const nn=(dd,v)=>1000*v/(Math.PI*dd);
+    if(d.fix){Object.assign(I,d.fix);S.inst[key]=I;sichern();return I;}
+    if(d.gen&&d.gen.startsWith("rund")){const sets={rund1:[0,0.03,0.05,0.02],rund2:[0,0.01,0.02,0.01]};let w=sets[d.gen];
+      if(d.gen==="rundT"){w=pick([[0,0.02,0.04,0.01],[0,0.01,0.03,0.02],[0,0.02,0.06,0.03],[0,0.01,0.02,0.01]]);}
+      I.w=w;I.a=Math.max(...w)-Math.min(...w);I.tol=0.0005;I.unit="mm";I.lab="Rundlaufabweichung";I.rad={i:1,d:2};I.dez=2;
+      const tx=w.map((x,i)=>`${i*90}°: ${x?"+":""}${fmt(x)} mm`).join(" · ");
+      I.q=(d.gen==="rund2"?"Elias reinigt Kegel und Spindel und misst noch einmal: ":"Rundlauf, eine Umdrehung, Messuhr: ")+tx+". Ermittle die Rundlaufabweichung.";
+      S.inst[key]=I;sichern();return I;}
+    if(d.gen==="fix22"){I.d=22.5;I.v=25;I.q=`Nach dem Vorbohren wird auf Ø 22,5 mm aufgebohrt. Niedrig legierter Stahl, HSS-Bohrer: ${vc(" = 25 m/min")}. Welche Drehzahl stellst du ein?`;}
+    if(d.gen==="n25"){const ben=Object.values(S.inst).filter(x=>x.d).map(x=>x.d);let p=[5,6,8,10,12,16].filter(x=>!ben.includes(x));if(!p.length)p=[5,6,8,10,12,16];I.d=pick(p);I.v=25;
+      I.q=`Bohrer Ø ${fmt(I.d)} mm, niedrig legierter Stahl, ${vc(" = 25 m/min")}. Berechne die Drehzahl.`;}
+    if(d.gen==="nvar"){const c=pick([[20,6],[20,8],[20,10],[30,5],[30,8],[30,12]]);I.v=c[0];I.d=c[1];
+      I.q=`Ein anderer Werkstoff: Der Bohrerhersteller gibt ${vc(" = "+I.v+" m/min")} an. Bohrer Ø ${I.d} mm. Berechne die Drehzahl.`;}
+    if(d.gen==="dmax"){I.n=710;I.v=25;I.a=1000*25/(Math.PI*710);I.tol=0.1;I.unit="mm";I.lab="Durchmesser d";I.rad={i:2,d:1};I.dez=1;
+      I.q=`Die Maschine läuft fest mit n = 710 1/min. Welchen Bohrerdurchmesser darfst du bei ${vc(" = 25 m/min")} höchstens nehmen? (eine Stelle nach dem Komma)`;}
+    else if(d.gen==="vc"){I.d=10;I.n=900;I.a=Math.PI*10*900/1000;I.tol=0.1;I.unit="m/min";I.lab="Schnittgeschwindigkeit vc";I.rad={i:2,d:1};I.dez=1;
+      I.q=`Bohrer Ø 10 mm, Maschine auf n = 900 1/min. Wie groß ist die Schnittgeschwindigkeit ${vc()}? (eine Stelle nach dem Komma)`;}
+    else{I.a=nn(I.d,I.v);I.tol=Math.max(3,I.a*0.01);}
+  }
+  S.inst[key]=I;sichern();return I;
+}
+
+/* ===================== Punkte & Code ===================== */
+function stationPunkte(st){let p=0,m=0;Object.keys(T).forEach(id=>{const d=T[id];if(d.st!==st)return;m+=d.pts;const r=S.res[id];if(r&&r.first!=null)p+=r.first;});return [p,m];}
+function testPunkte(){let p=0;if(!S.test)return [0,TESTN];S.test.forEach((tid,n)=>{const r=S.res["T"+n];if(r&&r.first!=null)p+=r.first;});return [p,TESTN];}
+function zusPunkte(){return stationPunkte(ST_ZUS);}
+function fehlerIds(){const f=[];Object.keys(S.res).forEach(k=>{const r=S.res[k];if(r.firstWrong){f.push(k.startsWith("T")?"T:"+S.test[+k.slice(1)]:k);}});return f;}
+function minuten(){return S.t0?Math.max(0,Math.round((Date.now()-S.t0)/60000)):0;}
+const FORMULAR="https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=98OpYNCNPEOwKptWcy6FPu2QHfCKwPlEosSFWDfudJ9UM01VOEM0WVFJWElBRUdDSFRMVlc1VTc3RC4u";
+const SECRET="LW-BSFFB-Gewinde-MK10b-26";
+const ALPH="23456789ABCDEFGHJKMNPQRSTUVWXYZ";
+function fnv(s){let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h>>>0;}
+function b31(s){const by=new TextEncoder().encode(s);let n=1n;for(const b of by)n=n*256n+BigInt(b);let o="";while(n>0n){o=ALPH[Number(n%31n)]+o;n/=31n;}return o;}
+function chk31(s){let h=fnv(SECRET+s),o="";for(let i=0;i<6;i++){o=ALPH[h%31]+o;h=Math.floor(h/31);}return o;}
+const ZEITREIHE=Object.keys(T).filter(id=>T[id].st<NST).concat(Array.from({length:TESTN},(_,i)=>"T"+i),ZUS);
+function bloeckeFertig(){let n=0;for(let st=0;st<NST;st++){const ids=Object.keys(T).filter(id=>T[id].st===st);if(ids.every(id=>S.res[id]&&S.res[id].done))n++;else return n;}
+  if(S.test&&S.test.every((_,i)=>S.res["T"+i]&&S.res["T"+i].done))n++;else return n;
+  if(ZUS.every(id=>S.res[id]&&S.res[id].done))n++;return n;}
+function hhmm(d){return String(d.getHours()).padStart(2,"0")+String(d.getMinutes()).padStart(2,"0");}
+function code(){
+  const sp=[...Array(NST).keys()].map(stationPunkte);const tp=testPunkte();const zp=zusPunkte();
+  const zeiten=ZEITREIHE.map(k=>{const r=S.res[k];return (r&&r.done&&r.at!=null)?Math.min(1295,r.at).toString(36).padStart(2,"0"):"--";}).join("");
+  const payload=["3",S.name.replace(/[|]/g,"/").slice(0,30),bloeckeFertig(),sp.map(x=>x[0]).join(","),tp[0],zp[0],minuten(),fehlerIds().join(","),hhmm(new Date()),S.restarts,S.t0?hhmm(new Date(S.t0)):"0000",zeiten].join("|");
+  return "MKG-"+b31(payload)+"-"+chk31(payload);
+}
+function standWort(n){return n<NST?`Kapitel ${n+1} von ${NST}`:(n===NST?"Test läuft":(n===NST+1?"Test fertig":"★ fertig"));}
+function codeText(){return `${code()} · ${S.name} · ${standWort(bloeckeFertig())}`;}
+function codeHtml(c){try{const q=qrcode(0,"L");q.addData(c.split(" ")[0],"Alphanumeric");q.make();return q.createSvgTag({cellSize:3,margin:2,scalable:true});}catch(e){return "";}}
+
+/* Weitermachen mit einem früheren Code (z. B. zu Hause) */
+function unb31(s){let n=0n;for(const c of s){const i=ALPH.indexOf(c);if(i<0)throw 0;n=n*31n+BigInt(i);}const a=[];while(n>1n){a.push(Number(n%256n));n/=256n;}return new TextDecoder().decode(new Uint8Array(a.reverse()));}
+function liesCode(txt){
+  const t=txt.toUpperCase();
+  const m=t.match(/MKG-([2-9A-HJKMNP-Z]+)-([2-9A-HJKMNP-Z]{6})/);if(!m)return null;
+  let p;try{p=unb31(m[1]);}catch(e){return null;}if(chk31(p)!==m[2])return null;
+  const f=p.split("|");if(f[0]!=="3"||f.length<12)return null;return f;
+}
+function uebernimm(f){
+  const start=f[10],z=f[11],fehl=f[7]?f[7].split(","):[];
+  const t0=new Date();t0.setHours(+start.slice(0,2),+start.slice(2),0,0);
+  S=neu();S.name=f[1];S.restarts=+f[9];S.t0=t0.getTime()>Date.now()?Date.now():t0.getTime();
+  ZEITREIHE.forEach((k,i)=>{if(!T[k]||T[k].st>=NST)return;const c=z.substr(i*2,2);if(!c||c==="--")return;
+    const w=fehl.includes(k);S.res[k]={first:w?0:T[k].pts,done:true,tries:1,firstWrong:w,at:parseInt(c,36)};S.ans[k]={fbText:"Schon erledigt (aus deinem Code übernommen)."};});
+  let pos=FLOW.findIndex(x=>(x.k==="t"&&!(S.res[x.id]&&S.res[x.id].done))||x.k==="test");
+  while(pos>0&&FLOW[pos-1].k==="info")pos--;
+  S.pos=Math.max(1,pos);S.max=S.pos;sichern();
+}
+
+/* ===================== Oberfläche ===================== */
+const $=(id)=>document.getElementById(id);
+function steps(){
+  const f=FLOW[S.pos];const st=stOf(f);
+  $("steps").innerHTML=KURZ.map((k,i)=>{let c="";const lastIdx=FLOW.findIndex(x=>x.k==="code"&&x.st===i);if(S.max>lastIdx&&lastIdx>=0)c="done";if(i===st)c="cur";return `<div class="${c}"><i></i>${k}</div>`;}).join("");
+}
+function symHtml(n){return `<span class="sym s${n}">${n}</span>`;}
+function kicker(st,extra){return `<div class="kicker"><span>${st>=0?(st<NST?"Kapitel "+(st+1)+" · ":"")+STATIONEN[st]:""}</span><span>${extra||""}</span></div>`;}
+function fuss(html){$("fuss").innerHTML=html;}
+
+function render(){
+  steps();
+  const f=FLOW[S.pos];const el=$("seite");el.scrollTop=0;
+  if(f.k==="start")return rStart(el);
+  if(f.k==="info")return rInfo(el,f);
+  if(f.k==="t")return rTask(el,f.id,f.id,false);
+  if(f.k==="test"){if(!S.test)baueTest();return rTask(el,"T"+f.n,S.test[f.n],true,f.n);}
+  if(f.k==="code")return rCode(el,f.st);
+  if(f.k==="ende")return rEnde(el);
+}
+function geh(d){S.pos=Math.max(0,Math.min(FLOW.length-1,S.pos+d));S.max=Math.max(S.max,S.pos);sichern();render();}
+
+function rStart(el){
+  const frisch=!S.max;
+  el.innerHTML=`<h1>Gewinde: schneiden und reparieren</h1><p class="small">Instandsetzung · MK10b · zum Arbeitsheft Kfz</p>
+  <div class="box rot" style="font-size:14px"><b style="color:var(--red)">Dein Auftrag:</b> Arbeitsheft auf, Seite „Gewinde schneiden“. Die App fragt dich Aufgabe für Aufgabe ab und zeigt dir dann den Satz, den du ins Heft schreibst.</div>
+  <div><label for="nm" class="small">Dein Name (Vorname + 1. Buchstabe Nachname)</label><input id="nm" class="name" autocomplete="off" value="${esc(S.name)}" placeholder="Lena K."><div class="err" id="err"></div></div>
+  <p class="small">6 Kapitel und ein Test. <b>Nach jedem Kapitel</b> schickst du deinen Code: <b>„Kopieren“</b> → <b>„Code senden“</b> → einfügen → <b>„Absenden“</b> – dann hier weiter. Abgabe bis <b>${FRIST}</b>.</p>
+  <div class="box" style="font-size:13px;padding:7px 10px;border-color:var(--red)"><b>Achtung:</b> Wenn du die App schließt, ist dein Stand weg. Vorher Code-Knopf oben rechts → <b>„Kopieren“</b> → dir selbst schicken. Später hier <b>„Ich habe schon einen Code“</b>.</div>`;
+  fuss(`${frisch?`<button class="btn" id="weiter" style="font-size:14px">Ich habe schon einen Code</button>`:""}<button class="btn main" id="go">${frisch?"Los geht's":"Weiter"}</button>`);
+  $("nm").addEventListener("input",()=>{$("err").textContent="";});
+  $("go").onclick=()=>{const v=$("nm").value.trim();if(v.length<3){$("err").textContent="Gib deinen Namen ein, damit Herr Metz deinen Code zuordnen kann.";return;}
+    S.name=v;if(!S.t0)S.t0=Date.now();geh(1);};
+  if($("weiter"))$("weiter").onclick=oeffneWeiter;
+}
+function oeffneWeiter(){
+  const m=$("modal");
+  m.innerHTML=`<div class="modal"><div class="mbox"><b>Mit deinem Code weitermachen</b><p class="small">Füg den Code ein, den du vorher kopiert hast (er beginnt mit MKG-). Deine erledigten Aufgaben werden übernommen.</p><textarea id="wc" class="name" rows="3" style="font-size:13px"></textarea><div class="err" id="we"></div><div style="display:flex;gap:8px"><button class="btn" id="ab">Abbrechen</button><button class="btn main" id="ok">Übernehmen</button></div></div></div>`;
+  $("ab").onclick=()=>m.innerHTML="";
+  $("ok").onclick=()=>{const f=liesCode($("wc").value);if(!f){$("we").textContent="Das ist kein gültiger Code. Er beginnt mit MKG- – kopier ihn noch einmal ganz.";return;}uebernimm(f);m.innerHTML="";render();};
+}
+
+const INFO={
+ i1a:()=>`<h2>Kapitel 1 · Ansenken und Größen am Gewinde</h2><p>Schlag dein <b>Arbeitsheft</b> auf: Seite <b>„Gewinde schneiden“</b>.</p><div class="box rot"><b>So geht's:</b> Erst die Fragen hier lösen. Dann zeigt dir die App den richtigen Satz – den schreibst du <b>ins Heft</b> und tippst „Steht im Heft ✓“.</div><div class="box">Am Ende kommt ein kurzer Test. Er zeigt dir und mir, was hängen geblieben ist.</div>`,
+ i2a:()=>`<h2>Kapitel 2 · Kernlochbohrer</h2><p>Du brauchst das <b>Tabellenbuch</b> (metrisches ISO-Gewinde, Spalte Kernlochbohrer).</p><div class="box">Faustregel: Kernloch ≈ Nenndurchmesser − Steigung</div>`,
+ i3a:()=>`<h2>Kapitel 3 · Gewindebohrersatz</h2><p>Heft: Aufgabe mit den drei Gewindebohrern und der Hinweis-Kasten.</p>`,
+ i4a:()=>`<h2>Kapitel 4 · Schaden an der Spindel</h2><p>Heft: blockierte Spindel und das Bild mit dem Schneideisen.</p>`,
+ i5a:()=>`<h2>Kapitel 5 · Gewinde reparieren</h2><p>Blättere um: Seite <b>„Gewinde reparieren“</b> mit dem Motorblock.</p><div class="box">Ein kaputtes Gewinde wird aufgebohrt und bekommt einen Gewindeeinsatz.</div>`,
+ i6a:()=>`<h2>Kapitel 6 · Maße und Gründe</h2><p>Tabellenbuch: <b>Gewindeeinsätze</b>. Alle Maße in mm.</p>`,
+ itest:()=>`<h2>Abschlusstest</h2><p>${TESTN} Fragen, <b>ein Versuch</b> pro Frage, kein Tipp. Heft zu!</p><div class="box">Das ist keine Note – es zeigt nur, was sitzt.</div>`,
+ izus:()=>`<h2>★ Werkstatt-Fälle</h2><p>Bei jedem Fall ist beim Gewinde etwas schiefgegangen. Finde <b>Ursache</b> und <b>Maßnahme</b>.</p><div class="box">Ein Fall ist in Ordnung – schau genau hin.</div>`
+};
+function rInfo(el,f){
+  if(f.id.startsWith("h:")){const H=HEFT[f.id.slice(2)];el.innerHTML=kicker(f.st,"")+`<h2>✍️ Jetzt ins Heft</h2><p class="small">${H.t}</p><div class="box" style="border-color:var(--ok);border-width:2px;font-size:17px;line-height:1.6">${H.s}</div><p class="small">Schreib das genau so ins Arbeitsheft. Dann tippe unten.</p>`;fuss(`<button class="btn klein" id="zur" aria-label="Zurück">‹</button><button class="btn main" id="wei">Steht im Heft ✓</button>`);$("zur").onclick=()=>geh(-1);$("wei").onclick=()=>geh(1);return;}
+  el.innerHTML=(kicker(f.st,"")+INFO[f.id]()).replace(/(\d) (mm|m\/min|1\/min)/g,"$1 $2");
+  fuss((S.pos>1?`<button class="btn klein" id="zur" aria-label="Zurück">‹</button>`:"")+`<button class="btn main" id="wei">Weiter</button>`);
+  if($("zur"))$("zur").onclick=()=>geh(-1);
+  $("wei").onclick=()=>{if(f.id==="itest"&&!S.test)baueTest();geh(1);};
+}
+
+function baueTest(){
+  const wieder=[];Object.keys(S.res).forEach(k=>{if(!k.startsWith("T")&&S.res[k].firstWrong&&T[k]&&T[k].st<NST&&T[k].type==="mc")wieder.push(k);});
+  const w=shuffle(wieder).slice(0,4);
+  const neuT=shuffle(TESTPOOL.filter(x=>x!=="t15")).slice(0,TESTN-w.length-1).concat(["t15"]);
+  S.test=shuffle(w.concat(neuT));sichern();
+}
+
+/* ---------- Aufgaben-Seite ---------- */
+function qText(d,I){return d.q?esc(d.q).replace(/vc/g,"v<sub>c</sub>"):I.q;}
+function rTask(el,key,baseId,istTest,n){
+  const d=T[baseId];const I=instanz(key,baseId);
+  if(!S.ans[key])S.ans[key]={};const A=S.ans[key];
+  const R=S.res[key]||(S.res[key]={first:null,done:false,tries:0,firstWrong:false});
+  const st=istTest?ST_TEST:d.st;
+  const zaehl=istTest?`Frage ${n+1} von ${TESTN}`:`${d.pts} P`;
+  const q=qText(d,I);
+  let h=kicker(st,zaehl);
+  if(d.bild&&d.type==="mc")h+=`<div style="display:grid;grid-template-columns:34% minmax(0,1fr);gap:10px;align-items:center"><div>${BILD[d.bild]()}</div><p style="font-size:14px">${symHtml(d.sym)}<span class="op">${d.op}:</span> ${q}</p></div>`;
+  else h+=`<div style="display:flex;align-items:flex-start"><span>${symHtml(d.sym)}</span><p><span class="op">${d.op}:</span> ${q}</p></div>`;
+  if(d.type==="mc"){if(d.diag)h+=`<div class="ovl" style="max-width:min(330px,40vh)">${svgDiagramm(d.diag.d?d.diag:{})}</div>`;
+    h+=`<div class="liste${d.grid?" g2":""}">${I.order.map(i=>`<button class="opt" data-o="${i}"><span class="dot"></span><span>${esc(d.opts[i]).replace(/vc/g,"v<sub>c</sub>")}</span></button>`).join("")}</div>`;}
+  if(d.type==="num"){let hint=I.base==="z7"?"Stell die Formel um: d = 1000 · v<sub>c</sub> ÷ (π · n)":(I.base==="z8"?"Stell die Formel um: v<sub>c</sub> = π · d · n ÷ 1000":"Taschenrechner: 1000 × v<sub>c</sub> ÷ ( π × d ) – ganze Zahl reicht.");
+    if(I.hint)hint=I.hint;h+=`<div class="small">${I.lab.replace("vc","v<sub>c</sub>")} in ${I.unit}</div><button class="zahl" id="zahl">${A.v!=null?fmt(A.v,I.dez)+" "+I.unit:'<span class="ph">Tippen zum Eingeben</span>'}</button><div class="small">${hint}</div>`;}
+  if(d.type==="assign"){if(d.img)h+=`<div class="ovl" style="max-width:min(240px,20vh)">${BILD[d.img]()}</div>`;
+    if(d.layout==="svg"){h+=`<div class="ovl" style="max-width:min(360px,62vh)">${BILD[d.bild]()}${d.slots.map((s,i)=>`<div class="slot" data-s="${i}" style="left:${s.x}%;top:${s.y}%;width:${s.w}%"></div>`).join("")}</div>`;}
+    if(d.layout==="liste"){h+=`<div class="liste">${d.slots.map((s,i)=>`<div class="zeile"><span>${esc(s.lab)}</span><div class="slot" data-s="${i}"></div></div>`).join("")}</div>`;}
+    if(d.layout==="bild"){const g=(k)=>k==="zyl"||k==="kegel"||k==="drei"?svgSchaft(k):svgSpitze(k.startsWith("130")?130:118,{s:"steil",m:"mittel",f:"flach"}[k.slice(-1)]);
+      h+=`<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center">${d.slots.map((s,i)=>`<div>${g(s.svg)}${s.cap?`<div class="small">${s.cap}</div>`:""}<div class="slot" data-s="${i}"></div></div>`).join("")}</div>`;}
+    if(d.layout==="formel"){h+=`<div style="display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:bold"><span>n =</span><div style="display:flex;flex-direction:column;gap:6px;width:150px"><div class="slot" data-s="0"></div><div style="height:2px;background:var(--ink)"></div><div class="slot" data-s="1"></div></div></div>`;}
+    h+=`<div class="pool" id="pool"></div>`;
+  }
+  if(d.type==="cat"){h+=`<div class="liste">${d.items.map((it,i)=>`<div class="cat c${d.cats.length}"><span>${esc(it[0])}</span>${d.cats.map((c,j)=>`<button class="tg" data-i="${i}" data-c="${j}">${c}</button>`).join("")}</div>`).join("")}</div>`;}
+  if(d.type==="order"){h+=`<div class="liste">${I.order.map(i=>`<button class="ord" data-i="${i}"><span class="nr"></span><span>${esc(d.items[i])}</span></button>`).join("")}</div>`;}
+  if(d.type==="diag"){h+=`<div class="small">Ursache</div><div class="liste">${I.u.map(i=>`<button class="opt" data-g="u" data-o="${i}"><span class="dot"></span><span>${esc(d.u[i])}</span></button>`).join("")}</div><div class="small">Maßnahme</div><div class="liste">${I.m.map(i=>`<button class="opt" data-g="m" data-o="${i}"><span class="dot"></span><span>${esc(d.m[i])}</span></button>`).join("")}</div>`;}
+  h+=`<div class="fb leer" id="fb"></div>`;
+  el.innerHTML=h;
+  bindTask(key,d,I,A,R,istTest);
+  zeigeZustand(key,d,I,A,R,istTest);
+}
+function chipText(d,c){return esc(d.chips[c]).replace(/vc/g,"v<sub>c</sub>");}
+function fertigButtons(R,istTest){
+  const zur=(!istTest&&S.pos>1)?`<button class="btn klein" id="zur" aria-label="Zurück">‹</button>`:"";
+  if(R.done)fuss(zur+`<button class="btn main" id="wei">Weiter</button>`);
+  else fuss(zur+`<button class="btn" id="reset">Zurücksetzen</button><button class="btn main" id="pruef">Prüfen</button>`);
+  if($("zur"))$("zur").onclick=()=>geh(-1);
+  if($("wei"))$("wei").onclick=()=>geh(1);
+}
+function bindTask(key,d,I,A,R,istTest){
+  const el=$("seite");
+  el.onclick=(e)=>{
+    if(R.done)return;
+    const b=e.target.closest("button,.slot");if(!b)return;
+    if(d.type==="mc"&&b.dataset.o!=null){A.sel=+b.dataset.o;}
+    if(d.type==="diag"&&b.dataset.o!=null){A[b.dataset.g]=+b.dataset.o;}
+    if(d.type==="cat"&&b.dataset.i!=null){A[b.dataset.i]=+b.dataset.c;}
+    if(d.type==="order"&&b.dataset.i!=null){A.seq=A.seq||[];const i=+b.dataset.i;const p=A.seq.indexOf(i);if(p>=0)A.seq=A.seq.slice(0,p);else A.seq.push(i);}
+    if(d.type==="assign"){
+      A.slot=A.slot||{};
+      if(b.classList.contains("chip")){const c=+b.dataset.c;A.pick=(A.pick===c)?null:c;}
+      else if(b.classList.contains("slot")){const s=b.dataset.s;
+        if(A.pick!=null){Object.keys(A.slot).forEach(k=>{if(A.slot[k]===A.pick)delete A.slot[k];});A.slot[s]=A.pick;A.pick=null;}
+        else if(A.slot[s]!=null){delete A.slot[s];}
+      }
+    }
+    if(d.type==="num"&&b.id==="zahl"){oeffneZahl(A.v,I.rad,I.dez,(v)=>{A.v=v;sichern();rTask($("seite"),key,I.base,istTest,istTest?+key.slice(1):0);});return;}
+    A.mark=null;sichern();zeigeZustand(key,d,I,A,R,istTest);
+  };
+  fertigButtons(R,istTest);
+  wireButtons(key,d,I,A,R,istTest);
+}
+function wireButtons(key,d,I,A,R,istTest){
+  if($("reset"))$("reset").onclick=()=>{for(const k in A)delete A[k];sichern();rTask($("seite"),key,I.base,istTest,istTest?+key.slice(1):0);};
+  if($("pruef"))$("pruef").onclick=()=>pruefe(key,d,I,A,R,istTest);
+}
+function zeigeZustand(key,d,I,A,R,istTest){
+  const el=$("seite");const mark=A.mark||{};
+  if(d.type==="mc"){el.querySelectorAll(".opt").forEach(b=>{const o=+b.dataset.o;b.className="opt"+(A.sel===o?" sel":"")+(mark[o]===1?" richtig":"")+(mark[o]===0?" falsch":"");});}
+  if(d.type==="diag"){el.querySelectorAll(".opt").forEach(b=>{const g=b.dataset.g,o=+b.dataset.o;const mk=mark[g+o];b.className="opt"+(A[g]===o?" sel":"")+(mk===1?" richtig":"")+(mk===0?" falsch":"");});}
+  if(d.type==="cat"){el.querySelectorAll(".tg").forEach(b=>{const i=b.dataset.i,c=+b.dataset.c;const mk=mark[i];b.className="tg"+(A[i]===c?" sel":"")+(A[i]===c&&mk===1?" richtig":"")+(A[i]===c&&mk===0?" falsch":"");});}
+  if(d.type==="order"){const seq=A.seq||[];el.querySelectorAll(".ord").forEach(b=>{const i=+b.dataset.i;const p=seq.indexOf(i);b.className="ord"+(p>=0?" gesetzt":"")+(mark[i]===1?" richtig":"")+(mark[i]===0?" falsch":"");b.querySelector(".nr").textContent=p>=0?p+1:"";});}
+  if(d.type==="assign"){
+    const slot=A.slot||{};const used=Object.values(slot);
+    el.querySelectorAll(".slot").forEach(s=>{const v=slot[s.dataset.s];s.innerHTML=v!=null?chipText(d,v):"";s.className="slot"+(v!=null?" voll":"")+(mark[s.dataset.s]===1?" richtig":"")+(mark[s.dataset.s]===0?" falsch":"");});
+    $("pool").innerHTML=I.chips.filter(c=>!used.includes(c)).map(c=>`<button class="chip${A.pick===c?" sel":""}" data-c="${c}">${chipText(d,c)}</button>`).join("")||'<span class="small">Alle Felder belegt – tipp ein Feld an, um es wieder zu leeren.</span>';
+  }
+  const fb=$("fb");
+  if(R.done){fb.className="fb ok";fb.innerHTML=A.fbText||"Richtig!";}
+  else if(A.fbText){fb.className="fb no";fb.innerHTML=A.fbText;}
+  else{fb.className="fb leer";fb.innerHTML="";}
+}
+function pruefe(key,d,I,A,R,istTest){
+  let ok=0,max=1,mark={},leer=false;
+  if(d.type==="mc"){if(A.sel==null)leer=true;else{ok=(A.sel===d.ok)?1:0;mark[A.sel]=ok;if(istTest&&!ok)mark[d.ok]=1;}}
+  if(d.type==="num"){if(A.v==null)leer=true;else ok=Math.abs(A.v-I.a)<=I.tol+1e-9?1:0;}
+  if(d.type==="diag"){max=2;if(A.u==null||A.m==null)leer=true;else{const a=A.u===0?1:0,b=A.m===0?1:0;ok=a+b;mark["u"+A.u]=a;mark["m"+A.m]=b;}}
+  if(d.type==="cat"){max=d.items.length;if(Object.keys(A).filter(k=>/^\d+$/.test(k)).length<max)leer=true;else d.items.forEach((it,i)=>{const r=A[i]===it[1]?1:0;ok+=r;mark[i]=r;});}
+  if(d.type==="order"){max=d.items.length;const seq=A.seq||[];if(seq.length<max)leer=true;else seq.forEach((i,p)=>{const r=i===p?1:0;ok+=r;mark[i]=r;});}
+  if(d.type==="assign"){max=d.slots.length;const sl=A.slot||{};if(Object.keys(sl).length<max)leer=true;else d.slots.forEach((s,i)=>{const r=d.chips[sl[i]]===s.a?1:0;ok+=r;mark[i]=r;});}
+  if(leer){const fb=$("fb");fb.className="fb no";fb.innerHTML="Erst alles ausfüllen, dann prüfen.";return;}
+  R.tries++;
+  const voll=ok===max;
+  if(R.first==null){R.first=istTest?(voll?1:0):Math.round(d.pts*ok/max);R.firstWrong=!voll;}
+  A.mark=mark;
+  if(istTest){
+    R.done=true;R.at=minuten();
+    A.fbText=voll?"Richtig!":("Leider falsch. "+loesungText(d,I));
+    sichern();zeigeZustand(key,d,I,A,R,istTest);
+    fertigButtons(R,true);wireButtons(key,d,I,A,R,istTest);return;
+  }
+  if(voll){R.done=true;R.at=minuten();A.fbText=lob(R.tries)+(d.type==="num"?` ${loesungText(d,I)}`:"");}
+  else{
+    A.fbText=(max>1?`${ok} von ${max} richtig. `:"Noch nicht richtig. ")+"💡 "+tippText(d,I);
+    if(d.type==="mc"){I.order=shuffle(I.order);A.sel=null;A.mark=null;}
+    if(d.type==="diag"){if(mark["u"+A.u]===0){I.u=shuffle(I.u);A.u=null;}if(mark["m"+A.m]===0){I.m=shuffle(I.m);A.m=null;}A.mark=null;}
+  }
+  sichern();
+  rTask($("seite"),key,I.base,istTest,0);
+}
+function lob(t){return t===1?"Richtig – gleich beim ersten Versuch!":"Richtig! Jetzt sitzt es.";}
+function tippText(d,I){
+  if(d.type==="num"&&I.lsg)return I.hint;
+  if(d.type==="num"&&I.w)return `größter Wert ${fmt(Math.max(...I.w))} mm − kleinster Wert ${fmt(Math.min(...I.w))} mm`;
+  if(d.type==="num"){if(I.base==="z7")return "d = 1000 · v<sub>c</sub> ÷ (π · n) = 1000 · 25 ÷ (π · 710)";if(I.base==="z8")return "v<sub>c</sub> = π · d · n ÷ 1000 = π · 10 · 900 ÷ 1000";
+    return `n = 1000 · v<sub>c</sub> ÷ (π · d) = 1000 · ${I.v} ÷ (π · ${fmt(I.d)}). Tipp im Taschenrechner die Klammer mit ein.`;}
+  return d.tipp||"Lies die Erklärung noch einmal.";}
+function loesungText(d,I){
+  if(d.type==="mc")return "Richtig ist: "+esc(d.opts[d.ok]).replace(/vc/g,"v<sub>c</sub>");
+  if(d.type==="num"&&I.lsg)return I.lsg;
+  if(d.type==="num"&&I.w)return `${fmt(Math.max(...I.w))} mm − ${fmt(Math.min(...I.w))} mm = ${fmt(I.a)} mm`;
+  if(d.type==="num"){if(I.v&&I.d&&!I.n)return `n = 1000 · ${I.v} ÷ (π · ${fmt(I.d)}) ≈ ${fmt(I.a,0)} 1/min`;return "Richtig ist: "+fmt(I.a,1)+" "+I.unit;}
+  if(d.type==="diag")return "Ursache: "+d.u[0]+" · Maßnahme: "+d.m[0];
+  if(d.type==="order")return "Reihenfolge: "+d.items.map((x,i)=>(i+1)+". "+x).join(" · ");
+  if(d.type==="assign")return d.slots.map(s=>(s.lab?s.lab+" → ":"")+s.a.replace(/­/g,"")).join(" · ");
+  if(d.type==="cat")return d.items.map(it=>it[0]+": "+d.cats[it[1]]).join(" · ");
+  return "";
+}
+
+/* ---------- Drehrad-Eingabe ---------- */
+const grob=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+function oeffneZahl(start,rad,dez,cb){
+  const m=$("modal");let tast=!grob;const ni=rad.i,nd=rad.d,f=Math.pow(10,nd),N=ni+nd;
+  const digits=(v)=>{const s=(v!=null?Math.round(v*f):0).toString().padStart(N,"0").slice(-N);return s.split("").map(Number);};
+  function draw(){
+    if(tast){m.innerHTML=`<div class="modal"><div class="mbox"><b>Zahl eingeben</b><input id="ti" class="name" inputmode="decimal" placeholder="z. B. ${nd?"11,2":"1990"}" value="${start!=null?fmt(start,dez):""}"><div class="err" id="te"></div><div style="display:flex;gap:8px"><button class="btn" id="ab">Abbrechen</button><button class="btn main" id="ok">Fertig</button></div>${grob?'<button class="btn" id="sw" style="min-height:36px;font-size:13px">Drehrad</button>':""}</div></div>`;
+      setTimeout(()=>{const t=$("ti");if(t)t.focus();},50);
+      $("ok").onclick=()=>{const raw=$("ti").value.trim().replace(/\s/g,"").replace(/\.(?=\d{3}(\D|$))/g,"").replace(",",".");const v=parseFloat(raw);if(raw===""||isNaN(v)){$("te").textContent="Gib eine Zahl ein, z. B. "+(nd?"11,2":"1990");return;}m.innerHTML="";cb(v);};
+      $("ti").onkeydown=(e)=>{if(e.key==="Enter")$("ok").click();};
+    }else{
+      const dg=digits(start);
+      const r=(i)=>`<div class="rad" data-r="${i}"><div class="pad"></div>${[0,1,2,3,4,5,6,7,8,9].map(n=>`<div>${n}</div>`).join("")}<div class="pad"></div></div>`;
+      let w="";for(let i=0;i<N;i++){if(i===ni)w+=`<span class="komma">,</span>`;else if(ni===4&&i===1)w+=`<span class="komma">.</span>`;w+=r(i);}
+      m.innerHTML=`<div class="modal"><div class="mbox"><b>Zahl eingeben</b><div class="raeder"><div class="fenster"></div>${w}</div><div style="display:flex;gap:8px"><button class="btn" id="ab">Abbrechen</button><button class="btn main" id="ok">Fertig</button></div><button class="btn" id="sw" style="min-height:36px;font-size:13px">Tastatur</button></div></div>`;
+      const rs=[...m.querySelectorAll(".rad")];
+      const blass=()=>{const v=rs.map(x=>Math.round(x.scrollTop/50));let lead=true;rs.forEach((x,i)=>{if(i>=ni-1)lead=false;else if(v[i]!==0)lead=false;x.classList.toggle("blass",lead);});};
+      rs.forEach(x=>{x.scrollTop=dg[+x.dataset.r]*50;x.addEventListener("scroll",blass,{passive:true});});setTimeout(blass,30);
+      $("ok").onclick=()=>{const v=rs.map(x=>Math.round(x.scrollTop/50));const val=v.reduce((a,b)=>a*10+b,0)/f;m.innerHTML="";cb(val);};
+    }
+    $("ab").onclick=()=>{m.innerHTML="";};
+    if($("sw"))$("sw").onclick=()=>{tast=!tast;draw();};
+  }
+  draw();
+}
+
+/* ---------- Code-Seite ---------- */
+function rCode(el,st){
+  if(st<NST){
+    const p=stationPunkte(st);
+    const txt=codeText();
+    el.innerHTML=kicker(st,"")+`<h1>Kapitel ${st+1} geschafft!</h1><p>${p[0]} von ${p[1]} Punkten beim ersten Versuch.</p>
+    <div class="box rot"><b>Jetzt deinen Code schicken:</b><br>1. <b>„Kopieren“</b> tippen.<br>2. <b>„Code senden“</b> tippen, einfügen, <b>„Absenden“</b>.<br>3. Zurück zu diesem Fenster und <b>„Weiter“</b> – ${st<NST-1?"Kapitel "+(st+2)+": "+STATIONEN[st+1]:"der Abschlusstest"}.</div>
+    <div class="codebox kurz" id="cb">${esc(txt)}</div><div class="small" id="cs" style="min-height:18px"></div>`;
+    fuss(`<button class="btn" id="kop">Kopieren</button><a class="btn" id="cs2" href="${FORMULAR}" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none;white-space:nowrap">Code senden</a><button class="btn main" id="wei">Weiter</button>`);
+    $("kop").onclick=()=>kopiere(txt);$("wei").onclick=()=>geh(1);return;
+  }
+  const txt=codeText();
+  const titel=st===ST_TEST?"Test geschafft!":"★ Werkstatt-Fälle geschafft!";
+  const pk=st===ST_TEST?`${testPunkte()[0]} von ${TESTN} Punkten im Test`:`${zusPunkte()[0]} von ${zusPunkte()[1]} Extrapunkten`;
+  el.innerHTML=kicker(st,"")+`<h1>${titel}</h1><p>${pk}</p>
+  <div class="box rot"><b>${st===ST_TEST?"Noch Zeit? Dann mach erst die ★ Werkstatt-Fälle (Weiter) – danach schickst du noch einmal. Sonst jetzt:":"So schickst du deinen Code ab:"}</b><br>1. Tipp unten auf <b>„Kopieren“</b>.<br>2. Tipp auf <b>„Code senden“</b>, füg den Code ein und tipp auf <b>„Absenden“</b>.</div>
+  <div style="display:grid;grid-template-columns:minmax(0,1fr) 96px;gap:10px;align-items:center"><div class="codebox kurz" id="cb">${esc(txt)}</div><div style="background:#fff;border-radius:8px;padding:3px">${codeHtml(txt)}</div></div><div class="small" id="cs" style="min-height:18px"></div>`;
+  fuss(`<button class="btn main" id="kop">Kopieren</button><a class="btn" href="${FORMULAR}" target="_blank" rel="noopener" style="display:grid;place-items:center;text-decoration:none">Code senden</a><button class="btn" id="wei">Weiter</button>`);
+  $("kop").onclick=()=>kopiere(txt);
+  $("wei").onclick=()=>geh(1);
+}
+function zeigeCodeJederzeit(){
+  const m=$("modal");
+  if(!S.name){m.innerHTML=`<div class="modal"><div class="mbox"><b>Mein Code</b><p class="small">Gib zuerst auf der Startseite deinen Namen ein.</p><button class="btn" id="zu">OK</button></div></div>`;$("zu").onclick=()=>m.innerHTML="";return;}
+  const txt=codeText();
+  m.innerHTML=`<div class="modal"><div class="mbox"><b>Mein Code · ${standWort(bloeckeFertig())}</b><p class="small">Dein Zwischenstand. <b>„Kopieren“</b> und dir selbst schicken (Teams-Chat mit dir selbst oder Notizen) – damit machst du später weiter. Nach jedem Kapitel schickst du ihn über „Code senden“.</p><div style="background:#fff;border-radius:8px;padding:6px;width:170px;margin:0 auto">${codeHtml(txt)}</div><div class="codebox kurz">${esc(txt)}</div><div class="small" id="cs"></div><div style="display:flex;gap:8px"><button class="btn" id="zu">Schließen</button><button class="btn main" id="kp">Kopieren</button></div></div></div>`;
+  $("zu").onclick=()=>m.innerHTML="";$("kp").onclick=()=>kopiere(txt);
+}
+function kopiere(t){
+  const ok=()=>{$("cs").textContent=(FLOW[S.pos].k==="code"&&FLOW[S.pos].st>=ST_TEST)||FLOW[S.pos].k==="ende"?"Kopiert – jetzt in der Teams-Aufgabe das Formular „Code senden“ öffnen und einfügen.":"Kopiert – jetzt dir selbst schicken (Teams-Chat mit dir selbst oder Notizen).";};
+  const alt=()=>{const ta=document.createElement("textarea");ta.value=t;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.focus();ta.select();let r=false;try{r=document.execCommand("copy");}catch(e){}document.body.removeChild(ta);if(r)ok();else $("cs").textContent="Kopieren ging nicht automatisch – halte den Finger auf die graue Zeile, wähle „Alles“ und „Kopieren“.";};
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,alt);}else alt();}catch(e){alt();}
+}
+function rEnde(el){
+  const rows=[...Array(NST).keys()].map(i=>{const p=stationPunkte(i);return [(i+1)+" "+STATIONEN[i],p[0],p[1]];});
+  const tp=testPunkte(),zp=zusPunkte();rows.push(["Abschlusstest",tp[0],tp[1]]);
+  const sum=rows.reduce((a,r)=>a+r[1],0),max=rows.reduce((a,r)=>a+r[2],0);
+  el.innerHTML=kicker(ST_ZUS,"")+`<div style="display:flex;justify-content:space-between;align-items:baseline"><h1>Ergebnisblatt</h1><span><b style="font-size:24px">${sum} / ${max}</b> <span class="small">${zp[0]?`+ ${zp[0]} ★`:""}</span></span></div><p class="small"><b>${esc(S.name)}</b> · ${minuten()} Minuten</p>
+  <div class="liste" style="gap:3px">${rows.map(r=>`<div class="bar"><span>${r[0]}</span><i><b style="width:${Math.round(100*r[1]/r[2])}%"></b></i><span>${r[1]}/${r[2]}</span></div>`).join("")}</div>
+  <div class="small">Dein letzter Code (falls du ihn noch nicht geschickt hast):</div><div class="codebox kurz" id="cb">${esc(codeText())}</div><div class="small" id="cs"></div>
+  <p class="small">Merke: <b>ansenken · Kernloch = d − P · Vor-, Mittel-, Fertigschneider · Winkel · Schneidöl</b></p>`;
+  fuss(`<button class="btn klein" id="zur" aria-label="Zurück">‹</button><button class="btn main" id="kop">Code kopieren</button><button class="btn" id="neu" style="flex:0 0 auto">Neu starten</button>`);
+  $("zur").onclick=()=>geh(-1);$("kop").onclick=()=>kopiere(codeText());
+  $("neu").onclick=()=>{const m=$("modal");m.innerHTML=`<div class="modal"><div class="mbox"><b>Wirklich neu starten?</b><p class="small">Alle Antworten werden gelöscht. Herr Metz sieht im Code, dass du neu gestartet hast.</p><div style="display:flex;gap:8px"><button class="btn" id="ab">Abbrechen</button><button class="btn main" id="ja">Neu starten</button></div></div></div>`;
+    $("ab").onclick=()=>m.innerHTML="";$("ja").onclick=()=>{const r=S.restarts+1,n=S.name;S=neu();S.restarts=r;S.name=n;sichern();m.innerHTML="";render();};};
+}
+
+/* ---------- Farbwahl ---------- */
+const FARBEN=[["auto","Automatisch","linear-gradient(90deg,#fff 50%,#2a2a2c 50%)"],["hell","Hell","#ffffff"],["dunkel","Dunkel","#2a2a2c"],["gruen","Grün","#e4ede5"],["warm","Warm","#f3e6e1"],["blau","Blau","#e2eaf4"],["salbei","Salbei","#e1e7dc"],["sand","Sand","#eee4d2"],["lavendel","Lavendel","#e9e5f2"],["nacht","Nacht","#1a2333"]];
+function setFarbe(f){let a=f;if(f==="auto")a=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"auto-dunkel":"hell";document.documentElement.dataset.farbe=a;try{localStorage.setItem("lw-farbe-lw-gewinde-mk10b-v1",f);}catch(e){}}
+let farbe="auto";try{farbe=localStorage.getItem("lw-farbe-lw-gewinde-mk10b-v1")||"auto";}catch(e){}
+setFarbe(farbe);
+$("btnFarbe").onclick=()=>{const m=$("modal");
+  m.innerHTML=`<div class="modal"><div class="mbox"><b>Farbe wählen</b><div class="farben">${FARBEN.map(f=>`<button class="fk${f[0]===farbe?" sel":""}" data-f="${f[0]}"><span style="background:${f[2]}"></span>${f[1]}</button>`).join("")}</div><button class="btn" id="zu">Fertig</button></div></div>`;
+  m.querySelectorAll(".fk").forEach(b=>b.onclick=()=>{farbe=b.dataset.f;setFarbe(farbe);m.querySelectorAll(".fk").forEach(x=>x.classList.toggle("sel",x===b));});
+  $("zu").onclick=()=>m.innerHTML="";};
+
+/* ---------- Start ---------- */
+$("btnCode").onclick=zeigeCodeJederzeit;
+laden();
+render();
+
+</script>
+</body>
+</html>
